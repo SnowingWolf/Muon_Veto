@@ -10,7 +10,6 @@
 *.fdb_latexmk
 *.fls
 *.synctex.gz
-*.pdf
 *.dvi
 *.ps
 *.bcf
@@ -19,6 +18,7 @@
 *.log.*
 *.bak
 *.bbl*
+*.pdf
 # OS generated files
 .DS_Store
 Thumbs.db
