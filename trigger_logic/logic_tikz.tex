@@ -1,0 +1,113 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\begin{document}
+\tikzset{
+  box/.style={
+      draw, rounded corners=2mm, align=center,
+      minimum height=8mm, minimum width=30mm
+    },
+  proc/.style={box, fill=green!10},
+  data/.style={box, fill=blue!7},
+  % smaller boxes for OFFLINE part
+  boxS/.style={
+      draw, rounded corners=2mm, align=center,
+      minimum height=8mm, minimum width=30mm
+    },
+  selS/.style={boxS, fill=orange!12},
+  note/.style={draw, rounded corners=2mm, dashed, align=left, inner sep=1mm},
+  line/.style={-Latex, line width=0.8pt}
+}
+
+\begin{tikzpicture}[font=\small, >=Latex, node distance=8mm and 12mm]
+  % ---------------- Title ----------------
+  \node[font=\Large\bfseries] (title)
+  {};
+  % =======================================
+  % Panel-level trigger (ONLINE)
+  % =======================================
+  \node[proc, below=12mm of title, minimum width=12mm] (AL) {$A_L$};
+  \node[proc, below=6mm of AL,   minimum width=12mm] (AR) {$A_R$};
+
+  \node[proc, right=12mm of $(AL)!0.5!(AR)$, minimum width=32mm] (SUM)
+  {Amplitude sum or\\equivalent logic};
+
+  \node[proc, right=10mm of SUM, minimum width=18mm] (TP)
+  {$T_{\mathrm{panel}}$};
+
+  \draw[line] (AL.east) -- (SUM.west);
+  \draw[line] (AR.east) -- (SUM.west);
+  \draw[line] (SUM.east) -- (TP.west);
+
+  \node[
+    draw, rounded corners=2mm, inner sep=6mm,
+    fit=(AL)(AR)(SUM)(TP),
+    label={[font=\bfseries]above:Panel-level trigger (online)}
+  ] (panelbox) {};
+
+  % =======================================
+  % Data acquisition (DAQ)
+  % =======================================
+  \node[data, right=18mm of TP, minimum width=58mm] (EVT)
+  {Event recorded\\(timestamp + waveform / parameters)};
+
+  \draw[line] (TP.east) -- (EVT.west);
+
+  \node[
+    draw, rounded corners=2mm, inner sep=6mm,
+    fit=(EVT),
+    label={[font=\bfseries]above:Data acquisition}
+  ] (daqbox) {};
+  % =======================================
+  % Offline selection (RIGHT -> LEFT)
+  % EVT -> FACE -> (L1/L2) -> COIN -> ACCEPT, but laid out right-to-left
+  % =======================================
+
+  % Put FACE under EVT (same as your layout)
+  \node[selS, below=30mm of EVT,text width=20mm,  minimum width=30mm] (FACE)
+  {Grouping by\\face $f$};
+
+  % Put L1/L2 to the LEFT of FACE (so flow goes right -> left)
+  \node[selS, left=10mm of FACE, yshift=6mm, text width=15mm, minimum width=20mm] (L1)
+  {Layer 1\\ trigger};
+  \node[selS, left=10mm of FACE, yshift=-6mm, text width=15mm, minimum width=20mm] (L2)
+  {Layer 2\\ trigger};
+
+  % Put COIN further LEFT
+  \node[selS, left=40mm of FACE, minimum width=40mm, text width=40mm, align=center] (COIN)
+  {Inter-layer coincidence\\
+    $|\Delta t|<\Delta t_{\mathrm{pair}}$};
+
+  % Accepted under COIN
+  \node[selS, left=5mm of COIN, text width=15mm, minimum width=20mm] (ACC)
+  {Muon\\accepted};
+
+  % --- Connection from DAQ to OFFLINE ---
+  % (recommended: clean down-then-turn, instead of a diagonal line)
+  \draw[line] (EVT.south) -- ++(0,-6mm) -| (FACE.north);
+
+  % --- Offline internal flow (right -> left) ---
+  \draw[line] (FACE.west) -- (L1.east);
+  \draw[line] (FACE.west) -- (L2.east);
+
+  \draw[line] (L1.west) -- (COIN.east);
+  \draw[line] (L2.west) -- (COIN.east);
+
+  \draw[line] (COIN.west) -- (ACC.east);
+
+  \node[
+    draw, rounded corners=2mm, inner sep=5mm,
+    fit=(FACE)(L1)(L2)(COIN)(ACC),
+    label={[font=\bfseries]above left:Offline muon selection}
+  ] (offlinebox) {};
+
+  % ---------------------------------------
+  % Note
+  % ---------------------------------------
+  \node[note, font=\footnotesize, below=5mm of offlinebox.south, anchor=north, minimum width=40mm,text width=120mm]
+  {Acceptance criterion: at least one detector face $f$ shows a two-layer coincidence
+    within the time window. Uncorrelated $\gamma$ events and random coincidences are
+    largely rejected offline.};
+
+\end{tikzpicture}
+\end{document}
