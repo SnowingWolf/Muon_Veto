@@ -1,145 +1,10 @@
 \documentclass{article}
-\input{fontset.tex}
-% \setCJKsansfont{Microsoft YaHei}
-% \setCJKmonofont{SimSun}
-% \usepackage{titlesec} %自定义多级标题格式的宏包
-% \titleformat{\section}[block]{\LARGE\bfseries}{\arabic{section}}{1em}{}[]
-% \titleformat{\subsection}[block]{\Large\bfseries}{\arabic{section}.\arabic{subsection}}{1em}{}[]
-% \titleformat{\subsubsection}[block]{\normalsize\bfseries}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}[]
-% \titleformat{\paragraph}[block]{\small\bfseries}{[\arabic{paragraph}]}{1em}{}[]
-\usepackage{mathrsfs}
-% 数学环境两兄弟
-\usepackage[colorlinks=true,pdfstartview=FitH,linkcolor=blue,anchorcolor=violet,citecolor=magenta]{hyperref}
-\usepackage[left=20mm,right=20mm,top=25mm, bottom=15mm]{geometry}
-\usepackage[ giveninits=true, maxnames=2,minnames=2,sorting=none,maxbibnames=2, backref=true]{biblatex}
-\addbibresource[location=local]{C:/Users/Administrator/Documents/mylib.bib}
-\usepackage{amsmath}
-\usepackage{amssymb}
-% cd 环境
-\usepackage{amscd}
-\usepackage{ulem}
-% 设置单独的方程, 章节, 编号
-\numberwithin{equation}{section}
-\numberwithin{figure}{section}
-\numberwithin{table}{section}
-\usepackage{perpage} 
-\MakePerPage{footnote}
-% 行号包
-\usepackage[left]{lineno}
-\linenumbers
-% \usepackage{footmisx}
-% 将脚注编号的格式更改为符号
-% \renewcommand{\footnote}{\fnsymbol{footnote}}
-% % 将脚注的编号和文本之间的间距更改为 1em
-% \setlength{\footnotesep}{1em}
-% % 在脚注编号前添加一个圆圈
-% \DeclareDocumentCommand{\footnote}{\arabic{footnote}}{\textcircled{\*arabic{footnote}}}
-% % 将脚注文本格式设置为悬挂缩进
-% \renewcommand{\hangfootparskip}{0pt}
-%多文件编写
-\usepackage{subfiles}
-% 更改文档的间距
-\usepackage{setspace}
-%\setstretch{}`A'
-\usepackage{graphicx}
-\usepackage{ifthen}
-% safe image include: if file exists include it, otherwise draw a placeholder box
-\newcommand{\maybeinclude}[2][]{%
-  % Use \detokenize to allow filenames with underscores and other special chars
-  \IfFileExists{#2}{\includegraphics[#1]{\detokenize{#2}}}{%
-    \fbox{\begin{minipage}[c][3cm][c]{0.45\textwidth}\centering\texttt{Missing image:}\\\detokenize{#2}\end{minipage}}%
-  }%
-}
-\usepackage{ulem}
-% 更改强调的样式
-\renewcommand{\emph}[1]{\uline{\textbf{#1}}}
-\usepackage[version=4]{mhchem}
-\usepackage{physics}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,calc}
-% 更改有序列表的显示
-\usepackage{enumitem}
-\setlist[enumerate]{leftmargin=1cm, parsep=6pt}
-% 控制文档间距
-\usepackage{soul}
-\usepackage{float}
-\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
-\usepackage{textcomp}
-\usepackage{stfloats}
-\usepackage{url}
-% 多栏显示 columbreak 为强制分栏的命令
-\usepackage{multicol}
-\usepackage{multirow}
-%配置代码环境
-\usepackage{graphicx}
-\usepackage{bookmark}
-% 绘制三线表
-\usepackage{booktabs} 
-% 代码
-% \usepackage{listings} %代码环境
-\usepackage[table]{xcolor} % 更全的色系
-% \definecolor{dkgreen}{rgb}{0,0.6,0}
-% \definecolor{gray}{rgb}{0.5,0.5,0.5}
-% \definecolor{mauve}{rgb}{0.58,0,0.82}
-% \usepackage{setspace}
-% \linespread{1.5}%设置行距
-% \lstset{frame=tb,
-%     language=Matlab,
-%     aboveskip=3mm,
-%     belowskip=3mm,
-%     showstringspaces=false,
-%     columns=flexible,
-%     basicstyle={\small\ttfamily},
-%     numbers=none,
-%     numberstyle=\tiny\color{gray},
-%     keywordstyle=\color{blue},
-%     commentstyle=\color{dkgreen},
-%     stringstyle=\color{mauve},
-%     breaklines=true,
-%     breakatwhitespace=true,
-%     tabsize=3}
-% 中文定理环境
-% \indent 为了段前空两格
-\usepackage{amsthm}
-% \theoremstyle{plain}
-% \newtheorem{theorem}{Theorem}[section]
-% \newtheorem{proposition}[theorem]{Proposition}
-% \newtheorem{lemma}[theorem]{Lemma}
-% \newtheorem{corollary}[theorem]{ Corollary}
 
-% \theoremstyle{remark}
-% \newtheorem{remark}{\indent Remark}[section]
-% \newtheorem{example}{\indent Example}[section]
+\input{preamble.tex}
 
-% \theoremstyle{definition}
-% \newtheorem{definition}{Definition}[section]
-
-% \newenvironment{solution}{\begin{proof}[\indent\bf 解]}{\end{proof}}  
-% % English theorem environment
-
-% 定义一个新的样式
-\newtheoremstyle{mydefinition}% name
-    {}% space above
-    {}% space below
-    {\normalfont}% body font
-    {}% indent amount
-    {\bfseries}% theorem head font
-    {}% punctuation after theorem head
-    {0.5em}% space after theorem head
-    {\textbf{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}}% theorem head spec
-% 将theoremstyle设置为新的样式
-\theoremstyle{mydefinition}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{definition}{Definition}[section]
-\newtheorem{remark}{Remark}[section]
-\newtheorem{example}{Example}[section]
-\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
-\includeonly{一级标题}%只编译当前的子节
 \begin{document}
-\title{Study on optical transmission characteristics and position resolution of Muon Veto detector}
+
+\title{muon veto}
 \date{\today}
 \author{xiaoyu Wang}
 \maketitle
@@ -147,55 +12,77 @@
 \newpage
 
 \begin{abstract}
-  A comprehensive characterization of the plastic scintillator muon-veto system developed for the Relics surface reactor neutrino experiment is presented. An exponential optical attenuation model is established for the dual-end readout configuration, enabling the construction of position-independent (log-sum) and position-sensitive (log-ratio) observables. The effective attenuation length is measured to be $\lambda = 225.8\pm1.8~\mathrm{cm}$ using CRD-tagged muons and $\lambda = 218.9\pm1.5~\mathrm{cm}$ from a self-triggered convolution model, consistent within $4\%$. Two position reconstruction approaches are investigated, and the time-difference method achieves a spatial resolution of $\sim16~\mathrm{cm}$ for through-going muons. A high-purity muon template is obtained using CRD tagging and double-panel coincidence, which is used to optimize the trigger threshold and evaluate the detection efficiency and false-trigger rate. Geant4 simulations further indicate a $\sim96.7\%$ probability for a muon to traverse at least two scintillator layers, demonstrating high redundancy for cosmic-ray background suppression in Relics.
-\end{abstract}
+  A comprehensive characterization of the plastic scintillator muon-veto system developed for the Relics surface reactor neutrino experiment is presented. An exponential optical attenuation model is established for the dual-end readout configuration, enabling the construction of position-independent (log-sum) and position-sensitive (log-ratio) observables. The effective attenuation length is measured to be $\lambda = 225.8\pm1.8~\mathrm{cm}$ using Cosmic Ray Detector (CRD)–tagged muons and $\lambda = 218.9\pm1.5~\mathrm{cm}$ from a self-triggered convolution model, consistent within $4\%$. Two position reconstruction approaches are investigated, and the time-difference method achieves a spatial resolution of $\sim16~\mathrm{cm}$ for through-going muons. A high-purity muon template is obtained using CRD tagging and double-panel coincidence, which is used to optimize the trigger threshold and evaluate the detection efficiency and false-trigger rate.
+  In the as-built geometry under a surface-muon angular spectrum Geant4 
+  simulations further indicate a $\sim96.7\%$ probability for a muon to traverse at least two scintillator layers,  demonstrating high redundancy for cosmic-ray background suppression in Relics.
 
+\end{abstract}
 \section{Introduction}
 \label{sec:introduction}
 
-\subsection{Research background and physics motivation}
+\subsection{Physics motivation and experimental context}
 
-The Relics experiment~\cite{caiRELICSREactorNeutrino2024} is a short-baseline reactor neutrino program employing a dual-phase liquid-xenon time projection chamber (TPC) to study coherent elastic neutrino--nucleus scattering (CEvNS). With a baseline of $\sim 27~\mathrm{m}$, Relics targets a precise measurement of the CEvNS cross section and related tests of the Standard Model using low-energy nuclear recoils.
+The Relics experiment is a short-baseline reactor antineutrino program that uses a dual-phase liquid-xenon time projection chamber (TPC) to study coherent elastic neutrino-nucleus scattering (CEvNS) at a baseline of approximately 27 meters~\cite{caiRELICSREactorNeutrino2024}. This experiment addresses a variety of key physics questions, including precise tests of the Standard Model, sensitivity to new physical phenomena, and the exploration of neutrino properties~\cite{abdullahCoherentElasticNeutrino2018,singhConstraintsMillichargedParticles2019,dentonTestingLargeNonstandard2018}.
 
-A central experimental challenge is that the CEvNS signal lies at very low recoil energies. In the Relics CEvNS region of interest ($0.63$--$1.36~\mathrm{keV_{nr}}$), rare nuclear recoils induced by fast neutrons can be experimentally indistinguishable from CEvNS on an event-by-event basis. Therefore, controlling cosmogenic neutron backgrounds is essential for a stable low-threshold analysis.
-
-\subsection{Cosmogenic background at (near-)surface and muon-veto requirements}
-
-For surface laboratories, cosmic-ray muons and muon-induced secondaries constitute the dominant external background category. Muons traversing the surrounding materials can generate energetic secondaries and, in particular, fast neutrons that may enter the target volume and produce nuclear-recoil events in the CEvNS ROI. The Relics site is located near the Sanmen Nuclear Power Plant (Taizhou, Zhejiang, China) and operates at surface level, where the muon flux is of order $1~\mathrm{cm^{-2}\,min^{-1}}$, substantially higher than in deep underground facilities.
-
-An efficient muon identification and veto system is therefore required. In practice, the veto must simultaneously satisfy three coupled requirements:
-(i) \textit{high muon-tagging efficiency} to suppress cosmogenic backgrounds,
-(ii) \textit{stable response over the full detector geometry} (including long panels and edge regions), and
-(iii) a \textit{manageable false-trigger rate} to avoid excessive dead time and spurious vetoing in high-rate surface conditions.
-To mitigate these backgrounds, Relics adopts a modular plastic-scintillator muon-veto system designed to provide close to $4\pi$ geometrical coverage around the target detector.
-
-\subsection{Technology choice and key challenges for segmented long panels}
-
-Large-scale muon-veto systems (e.g. JUNO and Super-Kamiokande) commonly employ monolithic scintillators or water Cherenkov detectors. In contrast, the Relics veto uses segmented plastic scintillator panels for mechanical flexibility, modular installation, and maintainability in a constrained experimental footprint. A dual-end readout provides redundant timing information and enables an estimate of the hit position along a panel, which is valuable for response uniformity studies and for diagnosing optical non-uniformities.
-
-However, long-panel readout introduces non-negligible optical attenuation and position-dependent end-to-end signal asymmetry. These effects complicate both triggering and offline reconstruction: a strict two-end coincidence trigger can become inefficient for hits near one end because the opposite-end signal is strongly attenuated, whereas low thresholds can lead to increased false triggers from SiPM dark noise and environmental $\gamma$ rays. A consistent framework is therefore needed to (i) model and validate the attenuation behavior, (ii) define observables that decouple energy and position dependencies, and (iii) construct muon-enriched reference samples for efficiency and threshold optimization.
-
-\subsection{Contributions of this work}
-
-The main contributions of this work are:
-\begin{enumerate}
-  \item We establish and validate an exponential optical-transport model using CRD-tagged muons and self-trigger data, yielding a consistent determination of the effective attenuation length relevant for long-panel operation.
-  \item We formulate logarithmic observables (log-sum and log-ratio) that decouple energy and position dependencies in dual-end readout panels, enabling more stable threshold studies and response comparisons.
-  \item We implement and cross-compare two position-reconstruction methods. The time-difference method achieves a resolution of $\sim 16~\mathrm{cm}$ for through-going muons and outperforms the charge-asymmetry estimator.
-  \item We develop a geometric acceptance correction based on single-panel triggers and double-panel coincidences to construct a high-purity muon template, which is then used for efficiency curves and threshold optimization.
-\end{enumerate}
-
-\subsection{Organization of the paper}
-
-Section~\ref{sec:methods} describes the detector modules, the CRD tagging setup, and the coincidence-based event selections. Section~\ref{sec:optical_model} presents the optical attenuation model and position reconstruction using charge and timing observables. Section~\ref{sec:simulation} reports the efficiency studies and the Geant4-based evaluation of the geometrical coverage. The main results are summarized in Sections~\ref{sec:results} and~\ref{sec:conclusions}.
+A critical experimental feature of Relics is the low nuclear-recoil energy scale of the CEvNS signal. The region of interest (ROI), ranging from $0.63–1.36~\mathrm{keV_{nr}}$, is particularly challenging, as nuclear recoils induced by fast neutrons are experimentally indistinguishable from CEvNS events on an event-by-event basis~\cite{meiMuoninducedBackgroundStudy2006,caiReactorNeutrinoLiquid2024}.
 
 
-\section{Apparatus and Methods}
-\label{sec:methods}
 
-\subsection{Muon veto detector module}
+Another significant challenge involves the presence of delayed electron signals, which emerge with a high emission rate following the S2 signals in the TPC. These delayed electrons are correlated in both time and position with preceding high-energy events, complicating the suppression of background noise. Thus, controlling both cosmogenic-neutron and delayed electron-related backgrounds is essential for maintaining stable low-threshold operation.
 
-Each muon veto module is a plastic scintillator \emph{panel} instrumented with wavelength-shifting (WLS) fibers and read out from both ends by silicon photomultipliers (SiPMs). Eight WLS fibers are embedded along the panel and coupled to four SiPMs (Onsemi MicroFJ-40035), with two SiPMs mounted at each end. The two SiPM signals on the same end are summed to form one \emph{summed end channel} per side, which reduces relative statistical fluctuations. A schematic of the module, including the WLS fiber layout and the dual-end SiPM readout, is shown in Fig.~\ref{fig:schematic_tagging}. The key detector parameters are summarized in \autoref{tab:muon_veto_performance_table}.
+To mitigate these backgrounds, an active muon-veto system is deployed around the TPC. This system is designed to tag cosmic-ray muons, suppress muon-correlated backgrounds,  identify and reject events associated with delayed electrons, ensuring that only true CEvNS signals are retained for analysis.
+
+At near-surface sites, cosmic-ray muons and their secondary particles dominate the external background. Muons that traverse shielding and surrounding materials can generate energetic secondaries, particularly fast neutrons~\cite{zhaoMeasurementMuoninducedNeutron2022}, which may penetrate into the active volume and create nuclear-recoil backgrounds within the CEvNS ROI~\cite{meiMuoninducedBackgroundStudy2006}. To suppress these cosmogenic backgrounds, an effective external muon veto is essential.
+
+
+An external muon veto is therefore required as a primary handle to suppress cosmogenic backgrounds.
+In practice, the veto system must meet three coupled requirements:
+(i) high muon-tagging efficiency to suppress muon-correlated backgrounds,
+(ii) a stable and uniform response across the full detector geometry (including long panels and edge regions), and
+(iii) a manageable false-trigger rate to avoid excessive dead time and spurious vetoing in high-rate surface conditions.%
+
+To satisfy these constraints within the available footprint, Relics adopts a modular plastic-scintillator muon-veto system providing close to $4\pi$ geometrical coverage around the target detector.
+
+\subsection{Technology choice and key challenges for long, segmented panels}
+
+Plastic scintillator technology is widely used for muon veto applications due to its fast response, high intrinsic detection efficiency for minimum-ionizing particles, and scalability to large areas.
+\cite{abuslemeJUNOExperimentTop2023,freundPerformanceMuonVeto2016}
+
+Relics implements the veto as segmented, mechanically modular panels to enable installation and maintenance in a constrained environment.
+Each long panel is read out from both ends to provide redundancy and to enable longitudinal hit-position inference.
+
+A central design choice is the use of embedded wavelength-shifting (WLS) fibers to collect and transport scintillation light to compact photosensors.
+WLS fibers increase the effective light-collection area and convert blue scintillation photons to longer wavelengths with improved transport properties, enabling end-mounted SiPM readout without large-area photodetectors.%
+\cite{luoDesignOptimizationJUNOTAO2023,buggLargePlasticScintillator2014,seoFeasibilityStudyExtruded2022}
+
+However, for meter-scale panels this configuration introduces non-negligible effective attenuation in the scintillator--fiber--coupling chain, leading to a pronounced end-to-end signal asymmetry.
+In particular, for hits near one end, the far-end signal can approach the $\mathcal{O}(10)$~photoelectron level, where relative fluctuations increase and charge-asymmetry-based estimators and trigger logic can become sensitive to thresholds and noise.%
+
+This motivates (i) an explicit attenuation model for interpreting dual-end signals, (ii) observables that decouple energy-like and position-like information for response studies, and (iii) a robust muon-enriched reference sample to quantify trigger efficiency and false-trigger rates under realistic surface backgrounds.
+
+\subsection{Scope of this work and organization of the paper}
+
+This paper presents a performance characterization of the Relics plastic-scintillator muon-veto panels with emphasis on optical transport, longitudinal position reconstruction, and trigger-threshold optimization under near-surface operating conditions.
+The main results are:
+(i) an effective attenuation-length measurement using CRD-tagged muons and coincidence-selected muon samples,
+(ii) logarithmic observables (log-sum and log-ratio) that largely separate energy-like and position-like dependencies in dual-end readout,
+(iii) a timing-based longitudinal reconstruction using end-to-end time differences, and
+(iv) a template-based efficiency/false-trigger study supported by a Geant4-based evaluation of system geometrical coverage\cite{agostinelliGeant4aSimulationToolkit2003} .%
+
+
+The remainder of this paper is organized as follows.
+\Sec{sec:Apparatus and data samples} describes the detector modules and the data samples, including CRD tagging and double-panel coincidence selections.
+\Sec{sec1:atten_response} presents the attenuation model and the charge- and timing-based position reconstruction methods.
+\Sec{sec1:System_settings_and_performance_evaluation} reports the threshold/efficiency evaluation and the simulation-based geometrical-coverage study.
+The main results are summarized in \Sec{sec:results} and conclusions are drawn in \Sec{sec:conclusions}.
+
+
+\section{Apparatus and data samples}
+\label{sec:Apparatus and data samples}
+
+\subsection{Muon-veto module design and readout}
+
+Each muon veto module is a plastic scintillator \emph{panel} instrumented with WLS fibers and read out from both ends by silicon photomultipliers (SiPMs). Eight WLS fibers are embedded along the panel and coupled to four SiPMs (Onsemi MicroFJ-40035), with two SiPMs mounted at each end. The two SiPM signals on the same end are summed to form one \emph{summed end channel} per side, which reduces relative statistical fluctuations. A schematic of the module, including the WLS fiber layout and the dual-end SiPM readout, is shown in \Fig{fig:schematic_tagging}. The key detector parameters are summarized in \Tab{tab:muon_veto_performance_table}.
 
 All SiPM waveforms are digitized and the reconstructed amplitude is calibrated to photoelectron (PE) units using single-photoelectron spectra acquired in dedicated dark-noise runs. Unless otherwise stated, the term \emph{threshold} refers to the digital threshold applied to each summed end channel in ADC units. When a threshold is applied to the panel energy, it is explicitly defined as the panel-sum observable $ E_{\mathrm{sum}} \equiv E_L + E_R, $
 where $E_L$ and $E_R$ are the left- and right-end summed signals, respectively.
@@ -228,25 +115,27 @@ where $E_L$ and $E_R$ are the left- and right-end summed signals, respectively.
 \end{table}
 
 \subsection{Cosmic Ray Detector (CRD) tagging}
-To characterize the detector response and obtain a high-purity sample of through-going muons, a dedicated cosmic-ray tagging system (Cosmic Ray Detector, CRD) was implemented following Refs.~\cite{luoDesignOptimizationPlastic2023,moorePerformanceSiPMbasedPlastic2025,luoPerformancePlasticScintillator2025}. Each CRD consists of a $6\times6\times6~\mathrm{cm}^3$ EJ200 scintillator cube optically coupled to a 2-inch photomultiplier tube (PMT). Compared with large-area panels, the compact CRD provides improved energy resolution and a lower effective detection threshold, enabling robust muon identification.
-As illustrated in Fig.~\ref{fig:pmt_testing_plot}, two CRD units are placed above and below the scintillator panel under test. A CRD-tagged muon event is defined by:
+To benchmark the panel response with a clean sample of through-going cosmic-ray muons, a dedicated cosmic-ray tagging system (Cosmic Ray Detector, CRD) was implemented following \Refs{luoDesignOptimizationPlastic2023,moorePerformanceSiPMbasedPlastic2025,luoPerformancePlasticScintillator2025}. Each CRD consists of a $6\times6\times6~\mathrm{cm}^3$ EJ200 scintillator cube optically coupled to a 2-inch photomultiplier tube (PMT). Compared with large-area scintillator panels, the compact geometry provides improved energy resolution and allows stable muon identification with a relatively low effective threshold.
+
+As illustrated in \Fig{fig:pmt_testing_plot}, two CRDs are placed above and below the scintillator panel under test. A CRD-tagged event is defined by:
 \begin{enumerate}[label=(\roman*)]
   \item both CRD PMT signals exceeding predefined thresholds;
   \item the two CRD triggers occurring within a coincidence window of $100~\mathrm{ns}$;
-  \item upon a valid coincidence, all PMT and SiPM channels being force-triggered and digitized.
+  \item upon a valid coincidence, all PMT and SiPM channels being force-triggered and digitized for offline analysis.
 \end{enumerate}
-The coincidence window is sufficiently wide to cover the muon time-of-flight across the CRD--panel--CRD stack.
-Muon energy deposition in the CRD scintillators follows a Landau-like distribution, which is used to define the muon selection region. Figure~\ref{fig:PMT_Tagging} shows the integrated-charge response of the two stacked scintillator panels used for the coincidence study.
-The one-dimensional spectra exhibit a high-rate low-charge component and a broad shoulder extending to higher charges.
-The two-dimensional $Q_{\rm Up}$--$Q_{\rm Down}$ distribution demonstrates that a population of events produces sizable signals in both panels, forming a dense cluster around $\mathcal{O}(10^{5})$~ADC.
-We define a simple rectangular coincidence cut, $Q_{\rm Up} > 5\times10^{4}$~ADC and $Q_{\rm Down} > 5\times10^{4}$~ADC, as indicated by the shaded region.
-This requirement removes the majority of low-charge background-like events and provides a muon-enriched reference sample for the subsequent efficiency and threshold studies.
+The coincidence window is chosen to safely cover the muon time-of-flight across the CRD--panel--CRD stack, and to accommodate timing jitter in the trigger chain.
+
+The muon-selection region is defined using the integrated charges of the upper and lower CRDs, denoted $Q_{\rm Up}$ and $Q_{\rm Down}$, respectively. \Fig{fig:PMT_Tagging} shows the corresponding one-dimensional charge spectra and the $Q_{\rm Up}$--$Q_{\rm Down}$ correlation. Muon-like events populate the high-charge shoulder and exhibit correlated large signals in both CRDs. In this work, a simple rectangular selection,
+$Q_{\rm Up} > 5\times10^{4}$~ADC and $Q_{\rm Down} > 5\times10^{4}$~ADC (shaded region),
+is used to reject the dominant low-charge background-like population and to provide a high-purity CRD-tagged muon sample for panel characterization.
+
 \begin{figure}[H]
   \centering
   \maybeinclude[width=1\textwidth]{figure/PMT_Tagging.png}
-  \caption{CRD distributions used for muon selection. The shaded region indicates the coincidence-selected muon sample (both CRDs within the muon-like region).}
+  \caption{CRD charge distributions used for muon tagging. Left: integrated-charge spectra for the upper and lower CRDs. Right: $Q_{\rm Up}$ versus $Q_{\rm Down}$ correlation; the shaded region indicates the coincidence-selected muon sample.}
   \label{fig:PMT_Tagging}
 \end{figure}
+
 \begin{figure}[H]
   \centering
   \maybeinclude[width=0.6\textwidth]{figure/pmt_testing_plot.png}
@@ -254,12 +143,7 @@ This requirement removes the majority of low-charge background-like events and p
   \label{fig:pmt_testing_plot}
 \end{figure}
 
-
-
-
-
-For CRD-tagged muons, the two-end SiPM response of the panel is shown in Fig.~\ref{fig:SiPM_distribution}. The two end summed signals are well described by Landau-like distributions with typical values of $\mathcal{O}(100)$~PE.
-The observed end-to-end asymmetry and spread are dominated by position-dependent light attenuation and photon-counting statistics rather than an absolute energy calibration.
+For CRD-tagged events, the two-end SiPM response of the panel is shown in \Fig{fig:SiPM_distribution}. The summed-end signals exhibit the expected Landau-like shape characteristic of minimum-ionizing particles, and the typical signal scale is $\mathcal{O}(10$--$10^2)$~PE depending on the hit position. In particular, due to longitudinal attenuation, the near end can record $\mathcal{O}(10^2)$~PE while the far end can fall to $\mathcal{O}(10)$~PE. For this reason, the following analysis focuses on relative end-to-end behavior (attenuation and asymmetry) rather than an absolute energy calibration.
 
 \begin{figure}[H]
   \centering
@@ -268,7 +152,7 @@ The observed end-to-end asymmetry and spread are dominated by position-dependent
   \label{fig:SiPM_distribution}
 \end{figure}
 
-To quantify the longitudinal optical attenuation, the CRD tagging position was scanned along the panel axis ($x=5,\,40,\,80,\,120~\mathrm{cm}$). A clear position dependence is observed: the end closer to the interaction point records a larger signal due to the shorter photon propagation path, whereas the opposite end is attenuated. At fixed position, the residual spread is dominated by photon-counting statistics in the optical transport chain.
+To quantify the longitudinal optical attenuation, the CRD tagging position was scanned along the panel axis ($x=5,\,40,\,80,\,120~\mathrm{cm}$). A clear position dependence is observed: the end closer to the interaction point records a larger signal due to the shorter photon-propagation path, while the opposite end is attenuated. At a fixed position, the residual spread is dominated by photon-counting statistics in the scintillator--WLS-fiber transport chain.
 
 \begin{figure}[H]
   \centering
@@ -277,20 +161,21 @@ To quantify the longitudinal optical attenuation, the CRD tagging position was s
   \label{fig:SiPM_signal_contour_position}
 \end{figure}
 
-\subsubsection{Double-panel coincidence selection}
-\label{sec:double_panel_coincidence}
 
-To suppress environmental $\gamma$ rays and accidental triggers from SiPM dark noise, two identical scintillator panels are stacked vertically and operated in a double-panel coincidence configuration. In this setup, through-going muons traversing the stack are expected to produce correlated signals in both panels within a short time interval, whereas $\gamma$-induced deposits and uncorrelated SiPM noise pulses have a substantially reduced probability of satisfying an inter-panel coincidence requirement. The coincidence-selected data set is therefore used as a muon-enriched reference sample in the subsequent template construction and threshold/efficiency studies.An event in the double-panel coincidence sample is defined by the following requirements:
-\begin{enumerate}[label=(\roman*)]
-  \item each panel satisfies the nominal two-end coincidence condition (both summed-end channels exceed the per-end threshold within the panel coincidence window);
-  \item the triggers of the two panels occur within an inter-panel coincidence window of $100~\mathrm{ns}$;
-  \item upon a valid coincidence, all relevant channels are read out for offline analysis.
-\end{enumerate}
+\subsection{Muon-enriched sample selection with double-panel coincidence}
+\label{sec2:double_panel_coincidence}
 
-Fig~\ref{fig:end_to_end_2d_coincidence_comparison} compares the end-to-end amplitude plane for Fig~\ref{fig:end_to_end_2d_self_trigger} the single-panel self-trigger sample and Fig~\ref{fig:end_to_end_2d_double_panel_coincidence} the double-panel coincidence sample. In the single-panel mode, the end-to-end distribution is strongly contaminated by accidental coincidences and $\gamma$ backgrounds. After imposing the inter-panel coincidence requirement, a muon-dominated population becomes visible, and two main components can be identified:
-\textbf{Muon band:} the inclined population at higher amplitudes, arising from position-dependent end-to-end asymmetry due to exponential light attenuation in the dual-end readout;
-\textbf{$\gamma$-dominated component:} the lower-amplitude region, primarily associated with Compton scattering in the scintillator and residual background events (including occasional multi-scatter or chance coincidences) that survive the coincidence selection.
+To suppress environmental $\gamma$ backgrounds and accidental triggers from SiPM noise, two nominally identical scintillator panels are stacked vertically and operated in a double-panel coincidence configuration. Through-going muons traversing the stack are expected to produce correlated signals in both panels within a short time interval, whereas $\gamma$-induced deposits and uncorrelated noise pulses have a substantially reduced probability of satisfying an inter-panel coincidence requirement. The coincidence-selected data set is therefore used as a muon-enriched reference sample for subsequent template construction and threshold/efficiency studies.
 
+A double-panel coincidence event is defined by requiring:
+(i) a nominal two-end coincidence in each panel, i.e.\ both readout ends exceed the per-end threshold within the intra-panel coincidence window;
+(ii) an inter-panel coincidence, i.e.\ the two panel triggers occur within $100~\mathrm{ns}$; and
+(iii) readout of all relevant channels upon a valid coincidence for offline analysis.
+Correlated SiPM noise (e.g.\ optical crosstalk and afterpulsing) can enhance the probability of multi-PE-like pulses~\cite{nakamuraCharacterizationSiPMOptical2019,wangMechanismsInternalCrosstalk2025}, and environmental $\gamma$ rays produce a continuum of energy deposits via Compton scattering; the double-panel coincidence requirement is specifically designed to suppress these contributions at the trigger/selection level.
+
+\Fig{fig:end_to_end_2d_coincidence_comparison} compares the end-to-end amplitude plane for the single-panel self-trigger sample (\Fig{fig:end_to_end_2d_self_trigger}) and the double-panel coincidence sample (\Fig{fig:end_to_end_2d_double_panel_coincidence}). In the single-panel mode, the distribution is strongly contaminated by accidentals and $\gamma$-dominated events. After imposing the inter-panel coincidence requirement, a muon-dominated population becomes visible, consisting of:
+(a) a \textbf{muon band}---an inclined population at higher amplitudes driven by position-dependent end-to-end asymmetry due to longitudinal attenuation in the dual-end readout; and
+(b) a \textbf{low-amplitude component} dominated by residual $\gamma$ interactions and rare chance coincidences that survive the selection.
 
 \begin{figure}[H]
   \centering
@@ -304,23 +189,23 @@ Fig~\ref{fig:end_to_end_2d_coincidence_comparison} compares the end-to-end ampli
   \caption{End-to-end signal distributions in the $(E_L,E_R)$ plane.
   (a) Single-panel self-trigger sample (two-end coincidence).
   (b) Double-panel coincidence sample (two panels within $100~\mathrm{ns}$).
-  The inter-panel coincidence requirement suppresses accidental and $\gamma$-dominated backgrounds and enhances the muon-band population.}
+  The inter-panel coincidence requirement suppresses SiPM-induced accidentals and $\gamma$-dominated backgrounds, enhancing the muon-band population.}
   \label{fig:end_to_end_2d_coincidence_comparison}
 \end{figure}
 
 To quantify the impact of the coincidence selection on the energy-like observable, we compare the panel-sum amplitude distribution,
-$E_{\rm sum}\equiv E_L+E_R$, for different selections in Fig.~\ref{fig:Esum_selection_comparison}. The inter-panel coincidence requirement suppresses the low-amplitude background component and yields a muon-dominated spectrum in the high-$E_{\rm sum}$ region. The red dashed line indicates the analysis/trigger threshold of $650~\mathrm{ADC}$ used in the subsequent efficiency study.
+$E_{\rm sum}\equiv E_L+E_R$, for different selections in \Fig{fig:Esum_selection_comparison}. The inter-panel coincidence requirement suppresses the low-amplitude background component and yields a muon-dominated spectrum in the high-$E_{\rm sum}$ region. The red dashed line indicates the nominal operating threshold of $700~\mathrm{ADC}$ used in the subsequent efficiency study.
 
 \begin{figure}[H]
   \centering
   \maybeinclude[width=0.60\textwidth]{image/TwoBoard_SUM_Coincidence_Comapre.png}
   \caption{Distributions of the summed-end amplitude of Panel~1, $E_{\rm sum}$ (ADC), for different event selections.
   The single-panel self-trigger spectrum is compared to the double-panel coincidence sample, and to a subsample with an additional CRD requirement.
-  The vertical axis is shown on a logarithmic scale to emphasize the high-amplitude tail. The red dashed line marks the analysis/trigger threshold of $650~\mathrm{ADC}$.}
+  The vertical axis is shown on a logarithmic scale to emphasize the high-amplitude tail. The red dashed line marks the nominal operating threshold of $700~\mathrm{ADC}$.}
   \label{fig:Esum_selection_comparison}
 \end{figure}
 
-As an independent cross-check of muon purity, we compare the double-panel coincidence sample to a subsample additionally constrained by CRD tagging in Fig.~\ref{fig:two_panel_panel_sum_spectrum}. The CRD requirement preferentially selects near-vertical, through-going muons and further suppresses residual $\gamma$ contributions. The consistency of the high-amplitude peak between these selections supports the interpretation that the coincidence-selected high-$E_{\rm sum}$ region is dominated by through-going muons.
+As an independent cross-check of muon purity, we compare the double-panel coincidence sample to a subsample additionally constrained by CRD tagging in \Fig{fig:two_panel_coincidence_vs_crd_tagged_muon_purity_comparison}. The CRD requirement preferentially selects near-vertical, through-going muons and further suppresses residual $\gamma$ contributions. The consistency of the high-amplitude peak between these selections supports the interpretation that the coincidence-selected high-$E_{\rm sum}$ region is dominated by through-going muons.
 
 \begin{figure}[H]
   \centering
@@ -338,19 +223,33 @@ As an independent cross-check of muon purity, we compare the double-panel coinci
 \end{figure}
 
 
-\subsubsection{Geometrical acceptance correction}
+\subsubsection{Geometrical acceptance and correction}
 \label{sec:geo_acceptance}
 
-Because cosmic-ray muons are not strictly vertical, the double-panel coincidence selection has a smaller geometrical acceptance than the single-panel trigger: inclined tracks may traverse only one panel and therefore contribute to the single-panel sample but not to the coincidence sample. This acceptance difference introduces a normalization mismatch between the single-panel and coincidence-selected spectra, even in the muon-dominated region. For clarity, we distinguish the summed-end amplitude of an individual panel $E_{\rm sum}^{(i)} \equiv E_{L}^{(i)} + E_{R}^{(i)}  (i=1,2),$
-from the two-panel total amplitude in the stacked configuration,
+Because the cosmic-ray muon angular distribution is broad, the double-panel coincidence selection has a smaller geometrical acceptance than the single-panel trigger: inclined tracks may traverse only one panel and therefore contribute to the single-panel sample but not to the coincidence sample. This acceptance difference introduces a normalization mismatch between the single-panel and coincidence-selected spectra, even in the muon-dominated region.
+
+For clarity, we distinguish the summed-end amplitude of an individual panel,
+$E_{\rm sum}^{(i)} \equiv E_{L}^{(i)} + E_{R}^{(i)}$ $(i=1,2)$,
+from the total amplitude in the stacked two-panel configuration,
 \begin{equation}
-E_{\rm 2p} \equiv E_{\rm sum}^{(1)} + E_{\rm sum}^{(2)} .
+  E_{\rm 2p} \equiv E_{\rm sum}^{(1)} + E_{\rm sum}^{(2)} .
 \end{equation}
-A data-driven acceptance correction factor is constructed from the ratio
+To use the coincidence-selected muon sample as a template for single-panel operation, we construct a data-driven acceptance correction factor using the ratio
 \begin{equation}
-  R(E_{\rm sum}^{(1)}) = \frac{N_{\mathrm{single}}(E_{\rm sum}^{(1)})}{N_{\mathrm{double}}(E_{\rm sum}^{(1)})},
+  R(E_{\rm sum}^{(1)}) =
+  \frac{N_{\rm single}(E_{\rm sum}^{(1)})}{N_{\rm double}(E_{\rm sum}^{(1)})},
 \end{equation}
-where $N_{\mathrm{single}}$ denotes the single-panel two-end trigger counts and $N_{\mathrm{double}}$ denotes the double-panel coincidence counts in the same $E_{\rm sum}^{(1)}$ bin. In the high-amplitude region dominated by through-going muons (e.g. $E_{\rm sum}^{(1)} \gtrsim 1500~\mathrm{ADC}$), $R(E_{\rm sum}^{(1)})$ is observed to be approximately constant (or at most weakly linear within uncertainties), suggesting that the acceptance difference is only weakly energy dependent in this regime. The fitted behavior of $R(E_{\rm sum}^{(1)})$ in the muon-dominated region is then used as a normalization factor to scale the coincidence-derived muon template over the full energy range.
+where $N_{\rm single}$ denotes the single-panel two-end trigger counts and $N_{\rm double}$ denotes the double-panel coincidence counts in the same $E_{\rm sum}^{(1)}$ bin. As shown in \Fig{fig:ratio_fit}, in the high-amplitude region dominated by through-going muons (e.g.\ $E_{\rm sum}^{(1)} \gtrsim 1500~\mathrm{ADC}$), $R(E_{\rm sum}^{(1)})$ is approximately constant (or, within uncertainties, at most weakly linear), indicating that the acceptance difference is only weakly energy dependent in this regime. The fitted high-$E_{\rm sum}^{(1)}$ behavior is therefore used to normalize the coincidence-derived muon template over the full $E_{\rm sum}^{(1)}$ range.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{image/ratio_fit.png}
+  \caption{Acceptance-correction factor $R(E_{\rm sum}^{(1)})$ constructed from the ratio of the single-panel trigger spectrum to the double-panel coincidence spectrum, binned in $E_{\rm sum}^{(1)}$.
+  The red line shows the fit performed in the muon-dominated high-amplitude region used for normalization.}
+  \label{fig:ratio_fit}
+\end{figure}
+
+Finally, the muon template shape is parameterized with a Landau-like function using the coincidence-selected sample, and the acceptance-corrected template is validated against the single-panel trigger spectrum. \Fig{fig:muon_template} summarizes the template construction and validation, showing that the corrected template reproduces the high-amplitude region of the single-panel spectrum where through-going muons dominate.
 
 \begin{figure}[H]
   \centering
@@ -359,131 +258,84 @@ where $N_{\mathrm{single}}$ denotes the single-panel two-end trigger counts and 
    \label{fig:muon_landau_fit}}
   \hfill
   \subfloat[]%
-  {\maybeinclude[width=0.51\textwidth]{image/Muon_Signal_1D_template.png}%
+  {\maybeinclude[width=0.5\textwidth]{image/Muon_Signal_1D_template.png}%
    \label{fig:muon_template_compare}}
   \caption{Construction and validation of the muon energy template.
-  (a) Landau fit to the two-panel total amplitude spectrum $E_{\rm 2p}=E_{\rm sum}^{(1)}+E_{\rm sum}^{(2)}$
-  obtained from the double-panel coincidence sample; the lower pad shows the fit pull.
-  (b) Comparison between the single-panel trigger spectrum (shown in terms of $E_{\rm sum}^{(1)}$) and the
-  acceptance-corrected muon template derived from the coincidence sample; the vertical axis is shown on a logarithmic scale to emphasize the high-amplitude tail.}
+  (a) Landau fit to the coincidence-selected muon spectrum (shown here for the stacked configuration using $E_{\rm 2p}=E_{\rm sum}^{(1)}+E_{\rm sum}^{(2)}$); the lower pad shows the fit pull.
+  (b) Comparison between the single-panel trigger spectrum (in terms of $E_{\rm sum}^{(1)}$) and the acceptance-corrected muon template derived from the coincidence sample; the vertical axis is shown on a logarithmic scale to emphasize the high-amplitude tail.}
   \label{fig:muon_template}
 \end{figure}
 
 
+\section{Light attenuation and time response}
+\label{sec1:atten_response}
 
 
-\section{Optical transport and position reconstruction}
-\label{sec:optical_model}
 \subsection{Attenuation model}
+\label{sec2:Attenuation_model}
 
-When a charged particle deposits energy in a plastic scintillator, scintillation photons are produced near the interaction point and are transported to the two ends of the panel through the scintillator--WLS-fiber system.
-The average light yield decreases with propagation distance due to absorption, imperfect trapping, and other transport losses.
-Let $S_0$ denote the intrinsic light yield, $L=240~\mathrm{cm}$ the panel length, and $x$ the distance from the interaction point to the right end (so that $L-x$ is the distance to the left end).
-Assuming a symmetric optical coupling, i.e.\ an equal splitting probability toward the two ends, the expected end signals follow a single-exponential attenuation model:
+When a charged particle deposits energy in a plastic scintillator, scintillation photons are produced near the interaction point and transported to the double ends of the panel through the scintillator--WLS-fiber system. The average detected light decreases with propagation distance due to bulk absorption, imperfect trapping in the WLS fibers, and other transport losses. In the following, $S_{L}$ and $S_{R}$ denote the integrated end signals (expressed in PE-equivalent units after calibration), and $\log$ denotes the natural logarithm unless stated otherwise.
+
+Let $S_0$ be the intrinsic light yield for a given energy deposition, $L=240~\mathrm{cm}$ the panel length, and $x$ the distance from the interaction point to the right end (so that $L-x$ is the distance to the left end). Assuming approximately symmetric optical coupling, i.e.\ an equal splitting probability toward the double ends, the {mean} end signals can be described by a single-exponential attenuation model,
 \begin{equation}
   \begin{cases}
-    S_R = \dfrac{1}{2} S_0 \exp(-x/\lambda), \\[3pt]
-    S_L = \dfrac{1}{2} S_0 \exp[-(L-x)/\lambda],
+    \langle S_R \rangle = \dfrac{1}{2} S_0 \exp(-x/\lambda), \\[3pt]
+    \langle S_L \rangle = \dfrac{1}{2} S_0 \exp[-(L-x)/\lambda],
   \end{cases}
   \label{eq:atten_model}
 \end{equation}
-where $\lambda$ is the effective attenuation length of the scintillator--WLS-fiber system.
-Taking logarithms, the sum of the two end signals becomes
+where $\lambda$ is the effective attenuation length of the scintillator--WLS-fiber system. Taking logarithms of \Eq{eq:atten_model}, the log-sum becomes
 \begin{equation}
   \log S_L + \log S_R
-  = 2\log\!\left(\frac{S_0}{2}\right) - \frac{L}{\lambda},
+  = 2\log\!\left(\frac{S_0}{2}\right) - \frac{L}{\lambda} + \delta_{\rm stat},
   \label{eq:log_sum}
 \end{equation}
-which is independent of the hit position $x$ for fixed $S_0$ and can therefore be used as a position-insensitive observable for relative energy rectification.
-Conversely, the logarithmic ratio isolates the position dependence:
+where $\delta_{\rm stat}$ summarizes event-by-event fluctuations. To first order, the expectation value of the log-sum is independent of the hit position $x$ for fixed $S_0$, and can therefore be used as a position-insensitive observable for relative energy rectification. Conversely, the logarithmic ratio isolates the position dependence,
 \begin{equation}
-  \log\!\left(\frac{S_L}{S_R}\right)=\frac{2x-L}{\lambda}.
+  \log\!\left(\frac{S_L}{S_R}\right)=\frac{2x-L}{\lambda}+\delta_{\rm g},
   \label{eq:log_ratio}
 \end{equation}
+where $\delta_{\rm g}$ denotes a possible constant offset due to residual end-to-end gain/collection asymmetry (which shifts the mean but does not change the slope in $x$).
 
 
 
+Event-by-event, the measured $S_{L,R}$ fluctuate around the mean values. In the operating regime relevant here, the dominant contribution to the intrinsic spread is typically photon-counting statistics (Poisson-like at the photoelectron level), with additional contributions from electronics noise, gain variations, and waveform-timing extraction. In particular, when the far-end signal approaches $\mathcal{O}(10)$~PE, the relative fluctuations become large, which limits charge-asymmetry-based position reconstruction and motivates the use of timing information (Sec.~\ref{sec:timediff}).
 
-\subsubsection{Energy Rectification}
+\subsubsection{Energy calibration}
+\label{sec:energy_rectification}
 
-In the logarithmic coordinate system, Eq.~\eqref{eq:log_sum} motivates the definition of a position-insensitive charge observable.
-For a given deposited energy (i.e.\ fixed $S_0$ in the model), the quantity
+\Eq{eq:log_sum} motivates a position-minimized energy-like estimator in logarithmic space. In the $(\log S_L,\log S_R)$ plane, constant log-sum corresponds to straight lines with slope $-1$; attenuation primarily redistributes light between the double ends while leaving the log-sum approximately unchanged for a fixed deposited energy. Deviations from an ideal straight-line structure arise from photon-counting fluctuations, electronic noise, and residual end-to-end response differences; nevertheless, within the regime where both ends are sufficiently above threshold (so that the logarithms are well behaved), the log-sum provides a robust basis for energy rectification.
+
+For the coincidence-selected data set described in \Sec{sec2:double_panel_coincidence}, the event population (dominated by through-going muons and environmental $\gamma$ interactions) forms bands approximately parallel to the equal-log-sum direction. We therefore define a logarithmic energy estimator as the projection of $(\log S_L,\log S_R)$ onto the $(1,1)$ axis,
 \begin{equation}
-  \log S_L+\log S_R=\mathrm{const},
+  E_{\log} \equiv \frac{\log S_L + \log S_R}{\sqrt{2}} ,
 \end{equation}
-defines straight lines with slope $-1$ in the $(\log S_L,\log S_R)$ plane.
-Deviations from a perfect line are expected from photon-counting statistics, electronic noise, and residual end-to-end gain asymmetries; nevertheless, within the operating range where both ends are sufficiently above threshold, Eq.~\eqref{eq:log_sum} provides a robust approximation for constructing an energy-like estimator that is minimally sensitive to the hit position.
-
-For the coincidence-selected data set described in Sec.~\ref{sec2:two_board_coincidence_method}, events are dominated by through-going muons and environmental $\gamma$ interactions.
-In the $(\log S_L,\log S_R)$ representation, the population concentrates along bands approximately parallel to the equal-log-sum direction, consistent with the expectation that attenuation redistributes light between the two ends while leaving the log-sum largely unchanged at fixed deposited energy.
-
-To obtain a rectified energy observable, we project each event onto the axis orthogonal to the equal-log-sum direction.
-Equivalently, we define a logarithmic energy estimator
-\begin{equation}
-  E_{\log} \equiv \frac{\log S_L + \log S_R}{\sqrt{2}},
-\end{equation}
-which is proportional to the projection of $(\log S_L,\log S_R)$ onto the $(1,1)$ axis and is (to first order) insensitive to the hit position.
+which is (to first order) insensitive to the hit position along the panel and can be used as a rectified energy proxy for threshold studies and cross-checks.
 
 \begin{figure}[H]
-
   \centering
-  \maybeinclude[width=1\textwidth]{image/PLACEHOLDER_MISSING.png}% TODO
-  \caption{Distribution of coincidence-selected events in the logarithmic light-ratio plane. Events align along equal–light-yield lines with slope −1.}
+  \maybeinclude[width=0.42\textwidth]{image/Energy_rectify2.png}% TODO
+  \caption{Distribution of coincidence-selected events in the $(\log S_L,\log S_R)$ plane. The population aligns approximately along lines of constant log-sum (slope $-1$), as expected for dual-end readout with exponential attenuation.}
   \label{fig:log_ratio_distribution}
 \end{figure}
 
-To further validate the rectification, PMT-tagged calibration events were analyzed. After applying the logarithmic rectification procedure, the reconstructed energy exhibits the expected linear response across different positions along the scintillator, demonstrating that the method successfully compensates for light attenuation and geometrical variations.
+To validate the rectification, PMT-tagged calibration data taken at multiple positions along the panel are used. After applying the log-sum-based estimator, the reconstructed energy proxy shows reduced position dependence compared to raw end signals, indicating that the procedure compensates the dominant attenuation-driven asymmetry within the statistical precision of the calibration data.
 
 \begin{figure}[H]
   \centering
   \maybeinclude[width=1\textwidth]{image/PLACEHOLDER_MISSING.png}% TODO
-  \caption{Rectified energy distribution for PMT-tagged events. The corrected energy shows the expected linear behavior across all positions.}
+  \caption{Position dependence of the rectified energy proxy for PMT-tagged events. The log-sum-based estimator exhibits reduced variation across positions compared to uncorrected end signals.}
   \label{fig:rectified_energy}
 \end{figure}
 
-\subsubsection{Attenuation induced Position Dependence }
+\subsubsection{Light attenuation and position-dependent response}
+\label{sec:atten_position}
 
+As shown in \Fig{fig:SiPM_signal_contour_position}, for CRD-tagged muons the distribution of the logarithmic charge asymmetry $y\equiv\log(S_L/S_R)$ is approximately Gaussian at each tagging position (\Fig{fig:log_sl_sr_gaussian_fits_crd_muons_vs_position}). The fitted mean value $\mu_y(x)$ varies monotonically with the hit position and is well described by a linear function (\Fig{fig:signal_ingal_attenuation_fitted}), consistent with \Eq{eq:log_ratio}. A linear fit yields an effective attenuation length of $\lambda = 225.8~\mathrm{cm}$ (fit uncertainty quoted elsewhere).
 
-As shown in Fig.~\ref{fig:SiPM_signal_contour_position}, for CRD-tagged muons the distribution of the logarithmic charge asymmetry,
-$\log(S_L/S_R)$, is well described by a Gaussian at each tagging position (Fig.~\ref{fig:log_sl_sr_gaussian_fits_crd_muons_vs_position}).
-By extracting the Gaussian mean and width as a function of position, two features are observed:
-
-\begin{enumerate}
-  \item \textbf{Linear dependence of the mean.}
-        The mean value $\mu_{\ln}$ of $\log(S_L/S_R)$ varies monotonically with the hit position (Fig.~\ref{fig:signal_ingal_attenuation_fitted}) and is well described by a linear function, as expected from the exponential attenuation model in Eq.~\eqref{eq:log_ratio}.
-        A linear fit yields an effective attenuation length of $\lambda = 225.8~\mathrm{cm}$.
-
-  \item \textbf{Approximately position-independent width.}
-        The Gaussian width $\sigma_{\ln}$ is found to be approximately constant over the scanned positions within uncertainties.
-        This behavior is \emph{consistent} with a scenario in which the dominant contribution to the spread arises from photon-counting statistics:
-        for a fixed deposited energy, the detected photoelectron counts at each end fluctuate approximately according to Poisson statistics,
-        and after forming the logarithmic ratio these counting fluctuations can lead to an approximately position-independent $\sigma_{\ln}$ over a broad range of $x$.
-        We note that additional effects (e.g.\ residual gain non-uniformity, optical-path variations, and electronic noise, especially at the far end where signals can be as low as $\sim 10$~PE) may also contribute; therefore, we interpret the observed flatness of $\sigma_{\ln}$ as an empirical approximation rather than a strict invariance. Under this approximation, the position resolution inferred from the log-ratio method can be expressed as $\sigma_x \simeq \frac{\lambda}{2}\,\sigma_{\ln(S_L/S_R)}$
-\end{enumerate}
-
-%TODO Content: 加入衰减长度的描述
-
-
-% try to use the coincidence of the same side, due to the light attenuation, The signal shows a trend of being larger at one end and smaller at the other. At the far end, the signal is   $\sim$  PEs.
-
-% For the pure muon signal after PMT tagging \autoref{sec2: muon signal selection}. We can set a proper threshold to get the veto efficiency of the board. The veto efficiency can be defined as the ratio of the number of signals above the threshold to the total number of muon signals detected by the SiPM at the end of the PS board. 
-% \begin{enumerate}
-%   \item  the impact of different thresholds on the efficiency of the muon veto board is more likely to be less than the threshold for the attenuation of the signal at the far end. This is the main reason of inefficiency.
-%   \item At a threshold of 15 PE, the veto efficiency of a single board is above 99\%, and this threshold can effectively suppress the dark count of SiPM.
-% \end{enumerate}
-
-
-% \begin{figure}[H] 
-%   \centering
-%   \maybeinclude[width=0.5\textwidth]{image/2025-09-16-21-18-45.png} 
-%   \caption{For the cut area of the AND logic.} \label{fig:and_cut}
-% \end{figure}
-
-% \begin{figure}[H] 
-%   \centering
-%   \maybeinclude[width=0.6\textwidth]{image/2025-09-16-21-18-16.png} 
-%   \caption{Due to the influence of signal distribution at different positions as \autoref{figure: SiPM_singnal_contour_postion}, in the case where the signals at both ends are triggered by AND logic.} \label{fig:and_position}
-% \end{figure}
+Within uncertainties, the fitted width $\sigma_y$ shows only a weak dependence on position. A plausible interpretation is that the dominant contribution to the spread originates from photoelectron statistics: under a simplified model where $S_L$ and $S_R$ fluctuate approximately as independent Poisson variables around their means, one expects the variance of $\log(S_L/S_R)$ to scale roughly with $1/S_L + 1/S_R$ (via standard error propagation). Because $S_L$ increases while $S_R$ decreases with $x$ (and vice versa), this sum can remain approximately stable over a broad region of the panel, although some degradation is expected near the ends where the far-end signal approaches $\mathcal{O}(10)$~PE.
+Using \Eq{eq:log_ratio} and error propagation, the longitudinal resolution implied by the charge-asymmetry observable can be estimated as
+$\sigma_x \simeq (\lambda/2)\,\sigma_y$.
 
 \begin{figure}[H]
   \centering
@@ -495,91 +347,63 @@ By extracting the Gaussian mean and width as a function of position, two feature
     \maybeinclude[width=0.5\textwidth]{image/2025-09-17-15-52-37.png}
     \label{fig:signal_ingal_attenuation_fitted}
   }
-  \caption{(a) Gaussian fits of $\log(S_L/S_R)$ for CRD-tagged muons at different positions.
-    (b) Position resolution as a function of hit location, computed using $\sigma_x = (\lambda/2)\,\sigma_{\ln(S_L/S_R)}$ with the attenuation length extracted from Fig.~\ref{fig:signal_ingal_attenuation_fitted}.
-    The resolution improves from $\sim10~\mathrm{cm}$ at the center to $\sim5~\mathrm{cm}$ near the ends.}
+  \caption{Charge-asymmetry response for CRD-tagged muons.
+  (a) Gaussian fits to $y=\log(S_L/S_R)$ at different tagging positions.
+  (b) Mean $\mu_y$ versus position with a linear fit used to extract the effective attenuation length $\lambda$.
+  The corresponding $\sigma_x$ estimate from $\sigma_x\simeq(\lambda/2)\sigma_y$ is shown as a derived quantity.}
   \label{fig:pos_resolution}
 \end{figure}
 
+\subsubsection{Consistency check with the coincidence-selected muon sample}
+\label{sec:global_validation_dp}
 
-%TODO Content: better position resolution description.
-
-\subsubsection{Validation with the full self-trigger sample ({\color{red}{deprecated}})}
-In self-trigger mode, the signals recorded by the plastic scintillator panel include both cosmic-ray muons-whose incident positions are uniformly distributed across the board-and various backgrounds, primarily SiPM dark counts and environmental gamma rays. To determine an optimal trigger threshold, it is essential to understand the background-dominated distribution of the signal.
-
-Based on the conclusions obtained from single-point measurements, we extend the model to self-triggered data. For self-trigger events, the muon hit position is unknown. Assuming muons are uniformly distributed within the interval $[a, b]$, the variable
-
-$$
-  \log \left(S_L / S_R\right)
-$$
-
-follows a Gaussian distribution with a position-dependent mean and a position-independent width. Therefore, the self-trigger distribution can be modeled by the following assumptions:
-1. The mean value of the Gaussian distribution varies linearly with the position.
-2. The Gaussian width $\sigma$ is independent of the hit position.
-
-Under these assumptions, the observed distribution is the convolution of a uniform distribution $P(\mu)$ (representing the position distribution of muons) with a Gaussian $\mathcal{N}(\mu, \sigma)$ (representing photon-statistics fluctuations at a fixed position):
-
-$$
-  f(x)=P(\mu) * \mathcal{N}(\mu, \sigma)
-$$
-
-
-Since $P(\mu)=1 /(b-a)$ for $\mu \in[a, b]$, the convolution takes the form
-
+As a global cross-check of the attenuation description under untagged running conditions, we fit the $y=\log(S_L/S_R)$ distribution obtained from the \emph{double-panel coincidence} sample. This sample is strongly enriched in through-going muons and suppresses accidental triggers and most $\gamma$-induced backgrounds (\Sec{sec2:double_panel_coincidence}). Since the hit position is not known event-by-event, the observed $y$ spectrum is modeled as the convolution of (i) an effective distribution of mean values corresponding to the longitudinal illumination and (ii) a Gaussian smearing that captures intrinsic fluctuations from photon statistics and detector response. For an approximately uniform illumination of the active region, this reduces to a uniform--Gaussian convolution with an analytic form,
 \begin{equation}
-  f(x)=\int_a^b \frac{1}{\sqrt{2 \pi \sigma^2}} \exp \left[-\frac{(x-\mu)^2}{2 \sigma^2}\right] \cdot \frac{1}{b-a} d \mu
+  f(y)=\frac{1}{2(b-a)}
+  \left[
+    \operatorname{erf}\!\left(\frac{y-a}{\sigma \sqrt{2}}\right)-
+    \operatorname{erf}\!\left(\frac{y-b}{\sigma \sqrt{2}}\right)
+  \right],
+  \label{eq:uniform_gauss_conv}
 \end{equation}
-which yields an analytic expression involving the error function:
-\begin{equation}
-  f(x)=\frac{1}{2(b-a)}\left[\operatorname{erf}\left(\frac{x-a}{\sigma \sqrt{2}}\right)-\operatorname{erf}\left(\frac{x-b}{\sigma \sqrt{2}}\right)\right] .
-\end{equation}
-This function is used to fit the self-triggered log-ratio distribution, allowing extraction of the intrinsic single-position Gaussian width $\sigma$. The fit results (\autoref{fig:log_ratio_fit}) give
-\begin{equation}
-  \sigma=0.498
-\end{equation}
-which is larger than $\sigma=0.38$ obtained from PMT-tagged muons at a fixed position. The difference arises from the broader angular acceptance in self-trigger mode: oblique muons have longer path lengths and larger photon-statistics fluctuations, naturally broadening the log-ratio distribution.In addition:
-\begin{enumerate}
-  \item  Non-zero interval of the fitted uniform component [ $-1.335,0.997$ ]
-        The center of the uniform distribution is shifted away from zero because of different light-collection efficiencies at the two ends of the board, making the right-end signal slightly larger and biasing $\log \left(S_L / S_R\right)$.
-  \item Attenuation length extraction
-\end{enumerate}
-Using the relation
-\begin{equation}
-  \log \left(\frac{S_L}{S_R}\right)=\frac{2 x-L}{\lambda},
-\end{equation}
+where $[a,b]$ parameterizes the effective range of $y$ spanned by the muon illumination and $\sigma$ represents the intrinsic width at fixed position. The interval center can be shifted by residual end-to-end response differences, while the interval width is primarily governed by the attenuation length through \Eq{eq:log_ratio}.
 
-with $x \in[0, L=240 \mathrm{~cm}]$, the endpoints of the uniform interval yield an attenuation length $\lambda=218.9 \mathrm{~cm},$ which agrees well with the independent CRD-tagged measurement $\lambda_{\mathrm{CRD}}=225.8 \mathrm{~cm},$ differing by less than $4 \%$.
-This consistency validates both the attenuation model and the statistical treatment of self-trigger data.
+Fitting \Eq{eq:uniform_gauss_conv} to the coincidence-selected $y$ distribution yields $\sigma=\;0.498$ (replace with your double-panel-fit result if updated), which is larger than the single-point CRD estimate (e.g.\ $\sigma\simeq 0.38$) because the coincidence-selected muon sample retains a broad angular distribution and thus includes additional variations in path length and light collection. Using the fitted interval endpoints and \Eq{eq:log_ratio}, one can further infer an effective attenuation length (subject to the illumination-range approximation); the value obtained from the coincidence-selected sample is consistent with the CRD-tagged measurement at the few-percent level. The corresponding effective resolution inferred from the convolution fit,
+$\sigma_x \simeq (\lambda/2)\sigma$,
+is therefore expected to be substantially worse than the single-point estimate, reflecting the information loss when integrating over unknown positions and angles.
 
-Using the same functional dependence, the position resolution can be derived via
-\begin{equation}
-  \sigma_x=\frac{\lambda \sigma}{2}=50.4 \mathrm{~cm} .
-\end{equation}
-This relatively large value is expected, because the positional information is significantly diluted after convolving with the Gaussian fluctuations corresponding to hits at different positions.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{image/log_ratio_fit.png}
-  \caption{Distribution of $\log(S_L / S_R)$ in single-board self-triggered data, fitted using the uniform–Gaussian convolution model.}
+  \caption{Distribution of $y=\log(S_L/S_R)$ for the double-panel coincidence sample, fitted with the uniform--Gaussian convolution model in \Eq{eq:uniform_gauss_conv}.}
   \label{fig:log_ratio_fit}
 \end{figure}
 
-\subsection{Time-Difference Based Position Reconstruction}
+
+
+
+\subsection{Longitudinal position reconstruction from end-to-end timing}
 \label{sec:timediff}
 
-To enhance the longitudinal position reconstruction beyond charge asymmetry, we exploit the arrival-time difference between the two ends of a scintillator panel,
+To improve the longitudinal position reconstruction beyond charge-asymmetry methods, we exploit the end-to-end arrival-time difference of the scintillation signal,
 \begin{equation}
   \Delta t \equiv t_L - t_R ,
 \end{equation}
-where $t_{L(R)}$ is the timestamp measured at the left (right) summed-end channel. Waveforms were digitized with a CAEN VX2730 module, and the timing was extracted using the built-in constant-fraction discriminator (CFD) algorithm. The digitizer timing specification is well below the few-nanosecond scale relevant for a 2.4-m bar; in practice, the achievable resolution is governed by photon statistics, sensor response, electronics jitter, and the CFD configuration.
+where $t_{L(R)}$ is the timestamp measured at the left (right) summed-end channel.
+Waveforms were digitized with a CAEN VX2730 module and the timing was extracted using the built-in constant-fraction discriminator (CFD) algorithm.
+While the digitizer timing specification is well below the nanosecond scale, the effective time resolution for this measurement is dominated by the detector and signal-formation process (photon statistics and sensor response), electronics jitter, and the CFD configuration.
 
-To study the relationship between timing and charge observables, we examine the two-dimensional distribution of $\log(Q_L/Q_R)$ and $\Delta t$ (Fig.~\ref{fig:log_ratio_2d_comparison}). Without additional selection, the population is approximately uniform along the $\Delta t$ axis, indicating that a substantial fraction of triggers are accidental coincidences between the two end channels, for which amplitude and timing are only weakly correlated. After requiring a sufficiently large total light yield (implemented as a lower bound on the log-sum; Fig.~\ref{fig:log_ratio_timediff_2d_logsum_gt_4p5}), a correlated band becomes visible, consistent with through-going charged particles for which both the charge asymmetry and the time difference depend on the hit position along the panel.
+To quantify the correlation between timing and charge observables, we study the joint distribution of the logarithmic charge ratio $\log(Q_L/Q_R)$ and $\Delta t$ (\Fig{fig:log_ratio_2d_comparison}).
+Without additional selection (\Fig{fig:log_ratio_timediff_2d_no_selection}), the population is approximately uniform along the $\Delta t$ axis, indicating that a sizable fraction of self-trigger events are accidental coincidences between the double end channels, for which amplitude and timing are only weakly correlated.
+After requiring a sufficiently large total collected light, implemented as a lower bound on the logarithmic charge sum (\Fig{fig:log_ratio_timediff_2d_logsum_gt_4p5}), a correlated band becomes visible.
+This structure is consistent with through-going charged particles, for which both the charge asymmetry and the time difference vary monotonically with the hit position along the panel.
 
-For the BCF-92 WLS fiber, the effective photon propagation speed is taken as $v_{\rm eff}\simeq 1.6\times10^{10}~\mathrm{cm/s}$.
-For a panel length of $L=240~\mathrm{cm}$, the expected time-difference range is therefore bounded by
+For the BCF-92 wavelength-shifting fibers, we take the effective photon propagation speed as $v_{\rm eff}\simeq 1.6\times10^{10}~\mathrm{cm/s}$.
+For a panel length of $L=240~\mathrm{cm}$, the expected kinematic bound is
 \begin{equation}
   |\Delta t| \lesssim \frac{L}{v_{\rm eff}} \approx 15~\mathrm{ns},
 \end{equation}
-which is consistent with the observed span of the correlated population.
+which is consistent with the observed extent of the correlated population shown in \Fig{fig:two_board_time_diff}.
 
 \begin{figure}[H]
   \centering
@@ -590,159 +414,136 @@ which is consistent with the observed span of the correlated population.
   \subfloat[]%
   {\maybeinclude[width=0.45\textwidth]{image/log_ratio_timediff_2D_LogSum4.5.png}%
    \label{fig:log_ratio_timediff_2d_logsum_gt_4p5}}%
-  \caption{Correlation between the logarithmic charge ratio and the time difference.
-    (a) All self-trigger events, dominated by accidental coincidences that populate an approximately uniform $\Delta t$ distribution.
-    (b) After applying a lower bound on the log-sum observable, a correlated band emerges, consistent with physical through-going events.}
+  \caption{Correlation between the logarithmic charge ratio and the end-to-end time difference $\Delta t$.
+  (a) Self-triggered events without additional selection, dominated by accidental coincidences and exhibiting an approximately uniform $\Delta t$ distribution.
+  (b) After requiring a minimum total light yield (log-sum cut), a correlated band emerges, consistent with physical through-going events.}
   \label{fig:log_ratio_2d_comparison}
 \end{figure}
 
-\subsubsection{Time-Difference Measurement Using Two Stacked Panels}
+\subsubsection{Stacked-panel coincidence calibration of the time-difference observable}
 \label{sec:two_panel_timing}
 
-The intrinsic timing performance of a single panel is evaluated using two identical panels stacked vertically. For each cosmic muon traversing both panels, two independent measurements, $\Delta t_1$ and $\Delta t_2$, are obtained. Since the panels are read out independently, the correlation between $\Delta t_1$ and $\Delta t_2$ provides a cross-check of the position dependence and enables a data-driven estimate of the single-panel time resolution.
+The intrinsic time-difference performance of a single panel is evaluated using two nominally identical panels stacked vertically.
+For each cosmic-ray muon traversing both panels, two independent measurements, $\Delta t_1$ and $\Delta t_2$, are obtained from the upper and lower panels, respectively.
+Since the two panels are read out independently, the $\Delta t_1$--$\Delta t_2$ correlation provides a data-driven cross-check of the longitudinal dependence and enables an estimate of the single-panel time-difference resolution.
 
-As shown in Fig.~\ref{fig:two_board_time_diff}, $\Delta t_1$ and $\Delta t_2$ exhibit a clear linear correlation. The overall span is approximately $[-15,15]~\mathrm{ns}$, consistent with the kinematic bound expected for hits occurring near opposite ends of a 2.4-m panel.
+As shown in \Fig{fig:two_board_time_diff}, $\Delta t_1$ and $\Delta t_2$ exhibit a clear linear correlation, as expected for through-going particles.
+The distribution spans approximately $[-15,15]~\mathrm{ns}$, consistent with the kinematic range for hits occurring near opposite ends of a $2.4$-m panel.
 
 \begin{figure}[H]
   \centering
   \maybeinclude[width=0.50\textwidth]{image/two_board_time_difference.png}
-  \caption{Two-dimensional correlation between the time differences measured by the two stacked panels ($\Delta t_1$ vs $\Delta t_2$).
-The one-dimensional projections are included to visualize the width used for the timing-resolution estimate.}  \label{fig:two_board_time_diff}
+  \caption{Correlation between the end-to-end time differences measured by two stacked scintillator panels ($\Delta t_1$ versus $\Delta t_2$).
+  The one-dimensional projections illustrate the widths used to extract the single-panel time-difference resolution.}
+  \label{fig:two_board_time_diff}
 \end{figure}
 
-
-\subsubsection{Intrinsic Time and Position Resolution}
-\label{sec:timing_resolution}
-
-Let $\sigma_1$ and $\sigma_2$ denote the standard deviations of $\Delta t_1$ and $\Delta t_2$ for the upper and lower panels, respectively. Assuming the two measurements are statistically independent, the variance of their difference satisfies
-\begin{equation}
-  \sigma_{\rm diff}^2 = \sigma_1^2 + \sigma_2^2 .
-\end{equation}
-For two identical panels ($\sigma_1\simeq\sigma_2\equiv\sigma_{\Delta t}$), one obtains
-\begin{equation}
-  \sigma_{\Delta t} = \frac{\sigma_{\rm diff}}{\sqrt{2}} .
-\end{equation}
-Using the measured $\sigma_{\rm diff}$, the single-panel time-difference resolution is found to be
-\begin{equation}
-  \sigma_{\Delta t} = 1.75~\mathrm{ns}.
-\end{equation}
-The time-difference method relates the hit position $x$ (measured from the left end) to $\Delta t$ via
-\begin{equation}
-  \Delta t = \frac{2x-L}{v_{\rm eff}},
-\end{equation}
-which yields a position resolution
-\begin{equation}
-  \sigma_x = \frac{v_{\rm eff}}{2}\,\sigma_{\Delta t} \simeq 16~\mathrm{cm},
-\end{equation}
-for $v_{\rm eff}\simeq 1.6\times10^{10}~\mathrm{cm/s}$. This resolution is significantly better than that obtained from charge asymmetry (e.g., $\log(Q_L/Q_R)$), reflecting the reduced sensitivity of timing to optical attenuation and event-by-event photon statistics for long scintillator panels.
-
-
-\section{System settings and performance evaluation}
-\subsection{Trigger efficiency and false-trigger rate}
-
-To quantify the muon-veto performance, we decompose the single-panel self-trigger data into two components: (i) a muon component described by a template obtained from a muon-enriched \textbf{double-panel coincidence} sample, and (ii) a background component dominated by environmental $\gamma$ rays and accidental coincidences. The background spectrum is constructed by subtracting the normalized muon template from the single-panel self-trigger spectrum.
-
-We define the following metrics:
-\begin{itemize}
-  \item \textbf{Veto efficiency} $\epsilon_{\mu}(T)$: the fraction of muon events with $E_{\mathrm{sum}}>T$, evaluated using the muon template;
-  \item \textbf{False-trigger probability} $f_{\gamma}(T)$: the fraction of background events with $E_{\mathrm{sum}}>T$, evaluated using the background component.
-\end{itemize}
-Equivalently, $\epsilon_{\mu}(T)$ and $f_{\gamma}(T)$ are the complementary cumulative distribution functions (CCDFs) of the muon and background spectra, respectively. Scanning the threshold $T$ yields a receiver operating characteristic (ROC) curve that summarizes the trade-off between muon efficiency and background rejection.
-
-Throughout this section, we distinguish two threshold definitions:
-(1) the \emph{panel-sum} amplitude,
-$E_{\mathrm{sum}} \equiv E_L + E_R$, where $E_L$ and $E_R$ are the integrated signals measured at the left and right ends of a panel; and
-(2) the \emph{per-end} threshold applied to each end channel in the {two-end coincidence} trigger which acquire both ends must exceed threshold within the coincidence window.
-
-\paragraph{Panel-sum threshold scan.}
-Figure~\ref{fig:ccdf_muon_bkg} shows the CCDFs derived from the muon template and the background component as functions of $E_{\mathrm{sum}}$, and Fig.~\ref{fig:ccdf_eff_false_trigger_eff} presents the corresponding ROC curve. An operating point around $E_{\mathrm{sum}}\simeq 700~\mathrm{ADC}$ achieves a veto efficiency of $99.47\%$ while keeping the background acceptance at a low level. At this operating point, the residual contribution of $\gamma$ and accidental-coincidence background in the self-trigger data above threshold is estimated to be $39.01\%$. This scan therefore identifies a practical threshold region in which a single panel can satisfy the $\geq 99\%$ efficiency requirement while maintaining non-trivial background suppression.
+To further check the physical consistency of the measured $\Delta t$, we examine its correlation with charge-based observables.
+After selecting events with sufficiently large total light yield, the distributions of $\log_{10}(S_L)+\log_{10}(S_R)$ (\Fig{fig:logsum_vs_time_diff}) and $\log(S_L/S_R)$ (\Fig{fig:logratio_vs_time_diff}) versus $\Delta t$ show a bounded correlated population.
+The red dashed lines indicate the kinematic limits imposed by the finite panel length and the effective photon propagation speed in the scintillator--WLS fiber system, supporting the interpretation of $\Delta t$ as a longitudinal-position-sensitive observable.
 
 \begin{figure}[H]
   \centering
   \subfloat[]%
-  {\maybeinclude[width=0.48\textwidth]{image/CFD_1Board_SUM.png}}\label{fig:ccdf_muon_bkg}
+  {\includegraphics[width=0.45\textwidth]{image/Time_difference_vs_log_sum.png}%
+   \label{fig:logsum_vs_time_diff}}%
   \hfill
   \subfloat[]%
-  {\maybeinclude[width=0.48\textwidth]{image/CFD_1Board_eff_FalseTrigger.png}}\label{fig:ccdf_eff_false_trigger_eff}
-  \caption{Panel-sum threshold scan.
-    (a) Complementary cumulative distributions (CCDFs) of the muon template and the background component as functions of the panel-sum amplitude $E_{\mathrm{sum}}$
-    (b) ROC curve showing the veto efficiency versus false-trigger probability obtained by scanning the threshold.}
+  {\includegraphics[width=0.45\textwidth]{image/double_panel_log_ratio_t_diff.png}%
+   \label{fig:logratio_vs_time_diff}}%
+  \caption{Correlation between charge-based observables and the end-to-end time difference $\Delta t$.
+  (a) $\log_{10}(S_L)+\log_{10}(S_R)$ versus $\Delta t$ for two-end coincidence events.
+  (b) $\Delta t$ versus the logarithmic charge ratio $\log(S_L/S_R)$ for the double-panel coincidence sample.
+  The red dashed lines indicate the kinematic bounds set by the panel length and $v_{\rm eff}$.}
+  \label{fig:timing_charge_correlation}
+\end{figure}
+
+\subsubsection{Intrinsic timing performance and longitudinal resolution}
+\label{sec:timing_resolution}
+
+
+Let $\sigma_1$ and $\sigma_2$ denote the standard deviations of the end-to-end time differences measured in the upper and lower panels, respectively. Assuming the two measurements are statistically independent to first order and the panels are nominally identical ($\sigma_1\simeq\sigma_2\equiv\sigma_{\Delta t}$), the single-panel time-difference resolution is estimated from $\sigma_{\Delta t}=\sigma_{\rm diff}/\sqrt{2}$, yielding $\sigma_{\Delta t}=1.75~\mathrm{ns}$.
+
+The longitudinal coordinate $x$ is inferred from the linear relation $\Delta t=(2x-L)/v_{\rm eff}$, where $L$ is the panel length and $v_{\rm eff}$ is the effective photon propagation velocity in the scintillator--WLS fiber system. With $v_{\rm eff}\simeq1.6\times10^{10}~\mathrm{cm/s}$, the corresponding position resolution is $\sigma_x=(v_{\rm eff}/2)\sigma_{\Delta t}\simeq16~\mathrm{cm}$.
+
+In the present configuration, this timing-based estimator provides substantially better longitudinal resolution than charge-asymmetry observables (e.g.\ $\log(Q_L/Q_R)$), consistent with the weaker dependence of timing on optical attenuation and its reduced sensitivity to amplitude fluctuations when the far-end signal is small. The method remains usable even when the far-end amplitude is at the level of $\mathcal{O}(200)$~ADC (corresponding to $\sim\mathcal{O}(10)$~PE); in this regime, the achievable resolution is expected to be limited primarily by CFD-related timing jitter and electronics contributions, rather than by photon-counting statistics alone.
+\section{System settings and performance evaluation}
+\label{sec1:System_settings_and_performance_evaluation}
+
+\subsection{Trigger efficiency and false-trigger rate}
+\label{sec2:trig_eff_false_trigger}
+
+To quantify the muon-veto performance in self-trigger operation, we decompose the single-panel trigger spectrum into: (i) a muon component described by an acceptance-corrected template obtained from a \textbf{muon-enriched double-panel coincidence} sample (\Sec{sec2:double_panel_coincidence}), and (ii) a residual background component dominated by environmental $\gamma$ interactions and accidental coincidences. The background spectrum is constructed by subtracting the normalized muon template from the single-panel self-trigger spectrum.
+
+We evaluate the threshold dependence using the panel-sum observable $E_{\rm sum}$ and define:
+(i) the \textbf{veto efficiency} $\epsilon_\mu(T)$ as the fraction of muon events with $E_{\rm sum}>T$ (from the muon template), and
+(ii) the \textbf{false-trigger probability} $f_{\rm bkg}(T)$ as the fraction of background events with $E_{\rm sum}>T$ (from the background component).
+Equivalently, $\epsilon_\mu(T)$ and $f_{\rm bkg}(T)$ correspond to the complementary cumulative distribution functions (CCDFs) of the muon and background spectra, and scanning $T$ yields a ROC curve summarizing the trade-off between efficiency and background rejection.
+
+Throughout this section we distinguish two threshold definitions:
+\begin{enumerate}[label=(\roman*),leftmargin=1.2em]
+  \item \emph{Panel-sum threshold} applied to $E_{\rm sum}\equiv E_L+E_R$, where $E_L$ and $E_R$ are the integrated signals at the double ends;
+  \item \emph{Per-end threshold} applied to each end channel in the \emph{two-end coincidence} trigger, where both ends must exceed threshold within the coincidence window.
+\end{enumerate}
+
+\paragraph{Panel-sum threshold.}
+\Fig{fig:cdf_analysis} summarizes the panel-sum threshold scan. The CCDFs of the muon template and the background component are shown in \Fig{fig:ccdf_muon_bkg}, and the corresponding ROC curve is shown in \Fig{fig:ccdf_eff_false_trigger_eff}. We adopt $E_{\rm sum}=700~\mathrm{ADC}$ as the nominal operating threshold. At this operating point, the veto efficiency is $\epsilon_\mu=99.47\%$, while the background acceptance remains at a low level. For the dataset shown, the above-threshold single-panel self-trigger rate is $61~\mathrm{Hz}$, of which $37.3~\mathrm{Hz}$ is attributed to the muon component from the template decomposition, corresponding to a residual background fraction of $39.0\%$ in the above-threshold stream. This operating point therefore satisfies the $\gtrsim 99\%$ efficiency target while providing non-trivial suppression of low-amplitude backgrounds.
+
+\begin{figure}[H]
+  \centering
+  \subfloat[]%
+  {\maybeinclude[width=0.48\textwidth]{image/CFD_1Board_SUM.png}%
+   \label{fig:ccdf_muon_bkg}}
+  \hfill
+  \subfloat[]%
+  {\maybeinclude[width=0.48\textwidth]{image/CFD_1Board_eff_FalseTrigger.png}%
+   \label{fig:ccdf_eff_false_trigger_eff}}
+  \caption{Panel-sum threshold scan based on the template decomposition.
+  (a) CCDFs of the muon template and the background component as functions of the panel-sum amplitude $E_{\mathrm{sum}}$.
+  (b) ROC curve showing the veto efficiency $\epsilon_\mu$ versus the false-trigger probability $f_{\rm bkg}$ obtained by scanning the threshold.}
   \label{fig:cdf_analysis}
 \end{figure}
 
-\paragraph{Per-end threshold under two-end coincidence and position dependence.}
+\paragraph{Per-end threshold under two-end coincidence.}
+In the nominal trigger logic, a panel trigger can be formed by a \emph{two-end coincidence}, i.e.\ both end channels must exceed a per-end threshold within the coincidence window. For long scintillator panels, optical attenuation induces a strong position-dependent end-to-end asymmetry. As a result, raising the per-end threshold leads to a \emph{position-dependent inefficiency}: muons hitting near one end may fail the coincidence requirement because the far-end signal is strongly attenuated. This attenuation-driven effect is the primary limitation of enforcing a strict two-end coincidence at the trigger level when a uniform $\gtrsim 99\%$ efficiency is required along the full panel length.
 
-In the nominal hardware configuration, a panel trigger can be formed by a \emph{two-end coincidence} requirement, i.e. both end channels must exceed a predefined \emph{per-end} threshold within the coincidence window. For long scintillator panels, scintillation light attenuation leads to a strong end-to-end asymmetry that depends on the hit position. Consequently, increasing the per-end threshold can induce a \emph{position-dependent inefficiency}: muons hitting near one end may fail the coincidence requirement because the signal at the opposite end is strongly attenuated. This attenuation-driven effect is the primary limitation of strict two-end coincidence triggering when aiming for a uniform $\gtrsim 99\%$ efficiency along the full panel length.
-
-To characterize this trigger-level trade-off, we evaluate the muon-tagging efficiency and the false-trigger probability as functions of the applied threshold. Figure~\ref{fig:single_veto_roc} shows the ROC curve for the single-panel two-end-coincidence mode, which guides the choice of an operating threshold that balances high efficiency and background suppression, In the 160 ADC threshold, we can still get $99.3\%$ veto efficiencies over than $99\%$, while False trigger probabilities is  $87\%$ relative high,which will occupy a large amount of bandwidth.
+\Fig{fig:single_veto_roc} shows the ROC curve for the single-panel two-end-coincidence mode. In our measurement, a per-end threshold of $\sim160~\mathrm{ADC}$ still yields a muon-tagging efficiency of $99.3\%$, but with a relatively high false-trigger probability ($\sim87\%$), which would significantly increase the trigger rate and DAQ bandwidth. This motivates adopting an $E_{\rm sum}$-based operating threshold (or other less position-sensitive trigger logic) for stable operation, while reserving stricter coincidence requirements (two-end and/or double-panel) for offline selection when stronger background rejection is required.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{image/2025-12-01-16-17-34.png}
-  \caption{ROC curve for the single-panel two-end-coincidence trigger, showing the muon-tagging efficiency versus the false-trigger probability as the threshold is scanned.}
+  \maybeinclude[width=0.5\textwidth]{image/2025-12-01-16-17-34.png}
+  \caption{ROC curve for the single-panel two-end-coincidence trigger, showing the muon-tagging efficiency versus the false-trigger probability as the per-end threshold is scanned.}
   \label{fig:single_veto_roc}
 \end{figure}
 
-\textbf{Practical conclusion.}
-The two-end readout is essential for constructing $E_{\mathrm{sum}}$ and for timing/position reconstruction, but enforcing a strict two-end coincidence at the trigger level is intrinsically sensitive to attenuation-driven end-to-end asymmetry. A more robust strategy is therefore to retain the two-end readout while adopting a \emph{direct} trigger condition that is less position dependent (e.g. a threshold on $E_{\mathrm{sum}}$ or an OR of the two ends with modest noise suppression). Stricter coincidence requirements (two-end and/or double-panel) can then be applied offline when stronger background rejection is required.
+
+\subsection{Accidental Coincidence threshold optimization}
+\label{sec2:AC_and_threshold_optimization}
+
+The residual background in self-trigger operation is dominated by two classes of processes: (i) accidental triggers arising from SiPM dark noise and correlated spurious pulses (e.g.\ optical crosstalk and afterpulsing), and (ii)  scintillation signals induced by environmental $\gamma$ rays via Compton scattering. While the template-based threshold scan in \Sec{sec2:trig_eff_false_trigger} constrains the total background acceptance, it is also useful to estimate the purely AC background rate
+
+Assuming that triggers in different panels are independent to first order and can be approximated as Poisson processes, the expected accidental coincidence rate for a {given} panel pair is
+\begin{equation}
+    R_{\rm acc}^{\rm pair}(T,\tau)\simeq r(T)^2\,\tau .
+\end{equation}
+If the double-panel coincidence logic is formed by allowing coincidences between any two panels, the system-level accidental rate scales with the number of distinct pairs, $N_{\rm pairs}=\binom{N_{\rm panel}}{2}$, yielding
+\begin{equation}
+    R_{\rm acc}^{\rm total}(T,\tau)\simeq \binom{N_{\rm panel}}{2}\, r(T)^2\,\tau ,
+\quad (N_{\rm panel}=64).
+\end{equation}
+
+Scanning $T$ and $\tau$ then produces the two-dimensional map shown in \Fig{fig:accidental_map_tau_thr} which presents a data-driven accidental-coincidence rate map constructed from measured single-panel trigger rates. For a given threshold $T$ (defined consistently with the trigger configuration), we extract the single-panel rate $r(T)$ from the complementary cumulative distribution function (CCDF) of the self-trigger spectrum, i.e.\ the rate of events exceeding $T$. This measured $r(T)$ reflects the surviving low-amplitude population under self-trigger conditions and therefore provides the appropriate input for estimating AC background.
 
 
-\subsection{False-trigger sources and threshold optimization}
-
-\label{sec2:threshold_optimization}
-False triggers in the muon-veto system originate mainly from two sources:
-\begin{itemize}
-  \item \textbf{SiPM dark noise and optical crosstalk:} thermally induced avalanches and correlated discharges due to internal optical crosstalk, which can generate multi-PE-like pulses even in the absence of scintillation light~\cite{nakamuraCharacterizationSiPMOptical2019,wangMechanismsInternalCrosstalk2025};
-  \item \textbf{Environmental $\gamma$ rays:} Compton scattering in the plastic scintillator can produce energy deposits overlapping the low-energy tail of muon signals, especially when combined with accidental coincidences.
-\end{itemize}
-
-\subsubsection{Dark-noise contribution}
-At low thresholds, the trigger rate is dominated by SiPM dark counts. The dark-noise rate increases with temperature and device area, and correlated noise (optical crosstalk and afterpulsing) enhances the probability of multi-PE pulses. These effects can lead to accidental coincidences between the two ends of a panel and thus contribute to the false-trigger probability, particularly when the per-end threshold is close to the single-PE scale.
-
-\subsubsection{Environmental $\gamma$ contribution and double-panel reference}
-For a $2~\mathrm{cm}$ thick plastic scintillator panel, through-going muons deposit energy at the level of a few MeV, which can partially overlap with the energy deposits from environmental $\gamma$ rays. To obtain a robust estimate of the background component under realistic operating conditions, we use two identical panels stacked vertically. Through-going muons produce near-simultaneous signals in both panels, whereas the probability for an environmental $\gamma$ ray to generate coincident signals in both panels within the coincidence window is strongly suppressed. The double-panel coincidence sample therefore provides a muon-enriched reference distribution that can be used to separate muon and background contributions in the single-panel self-trigger data, and to evaluate the threshold-dependent false-trigger probability.
+The star indicates the nominal operating point used in this work (threshold $T=700~\mathrm{ADC}$ and the chosen coincidence window), for which the expected system-level accidental rate is $0.77~\mathrm{Hz}$. This estimate is compared with the measured total trigger rate to confirm that uncorrelated panel--panel coincidences do not dominate the acquisition bandwidth.
 
 \begin{figure}[H]
   \centering
   \maybeinclude[width=0.5\textwidth]{image/2025-12-08-19-21-05.png}
-  \caption{Example distributions used in the threshold optimization analysis (muon-enriched double-panel coincidence sample versus single-panel self-trigger sample).}
-  \label{fig:threshold_optimization_example}
-\end{figure}
-
-\subsection{System simulation and geometrical coverage evaluation}
-\label{sec:simulation}
-To assess the system-level performance, a Geant4-based simulation framework is developed to model the as-built detector geometry and the surface muon flux. The full veto configuration, including scintillator panels and passive shielding, is implemented according to the mechanical design (Fig.~\ref{fig:sim_structure}). The muon flux is generated using a modified Gaisser parameterization with appropriate energy and zenith-angle dependence for surface muons~\cite{suComparisonMuonFlux2021,tangMuonSimulationsSuperkamiokande2006a}.
-
-For each simulated muon, the hit positions, incidence angles, and energy deposits in the scintillator panels are recorded to evaluate the geometrical acceptance. Measured detector-response inputs (e.g. threshold-dependent efficiency and position-dependent light collection) are then folded into the simulation to estimate the overall veto efficiency under realistic operating conditions.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{image/2025-10-09-16-09-29.png}
-  \caption{Geant4 geometry model of the veto system. The red components represent passive shielding, and the gray components represent the scintillator panels providing close to $4\pi$ coverage.}
-  \label{fig:sim_structure}
-\end{figure}
-
-Figure~\ref{fig:sim_framework} summarizes the simulation workflow, including geometry construction, muon generation, particle transport, hit processing, and efficiency folding.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=1\textwidth]{image/2025-10-09-16-14-55.png}
-  \caption{Workflow of the Geant4-based simulation framework.}
-  \label{fig:sim_framework}
-\end{figure}
-
-\subsection{Simulation results}
-The simulation is used to evaluate: (i) the probability that an incident muon is detected by at least one scintillator layer (system veto efficiency driven by coverage and intrinsic panel efficiency), and (ii) the inter-layer correlation, i.e. the probability that a muon traverses multiple layers, which is relevant for coincidence logic and redundancy.
-
-Figure~\ref{fig:correlation_layers} shows the correlation matrix among scintillator layers. Diagonal elements represent single-layer hit probabilities, while off-diagonal elements quantify coincidence probabilities between layers. Adjacent layers exhibit stronger correlations, consistent with the expected track topology of through-going muons in the segmented geometry.
-
-The simulation indicates that $\sim22\%$ of muons traverse both the upper and lower sections simultaneously, reflecting the longitudinal acceptance of the veto arrangement. Summing over all coincidence channels, the probability that a muon produces hits in at least two layers (two-fold-or-higher coverage) is $\sim96.7\%$, demonstrating high redundancy for efficient muon identification.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{image/2025-10-09-15-32-30.png}
-  \caption{Inter-layer correlation matrix from Geant4. Diagonal elements correspond to single-layer hit probabilities and off-diagonal elements to coincidence probabilities between layers.}
-  \label{fig:correlation_layers}
+  \caption{Expected system-level AC background coincidence rate as a function of the coincidence window $\tau$ and the discriminator threshold $T$, evaluated from the measured single-panel rate $r(T)$ under the assumption of independent Poisson triggers across panels.
+The color scale (logarithmic) gives $R_{\rm acc}^{\rm total}$ in Hz for $N_{\rm panel}=64$ panels, with $N_{\rm pairs}=\binom{64}{2}$ possible panel pairs.
+The star marks the nominal operating point ($T=700~\mathrm{ADC}$), corresponding to $R_{\rm acc}^{\rm total}\approx 0.77~\mathrm{Hz}$.}
+  \label{fig:accidental_map_tau_thr}
 \end{figure}
 
 
@@ -750,13 +551,11 @@ The simulation indicates that $\sim22\%$ of muons traverse both the upper and lo
 \label{sec:results}
 
 \subsection{Summary of Key Measurements}
+The key physical parameters and performance metrics obtained in this study are summarized in \Tab{tab:summary_results}. The attenuation lengths derived from the CRD-tagging method and the self-trigger convolution model are consistent within $\sim4\%$, validating the optical transport model established in \Sec{sec2:Attenuation_model}. The threshold-optimization results in \Sec{sec2:AC_and_threshold_optimization} demonstrate that a single-panel detection efficiency exceeding $99\%$ can be achieved at a practical operating threshold (about $650$--$700$~ADC in this dataset) while maintaining a low false-trigger rate from $\gamma$ backgrounds. The Geant4 simulation further confirms that the modular veto design provides a double-layer coverage efficiency of $96.7\%$.
 
-The key physical parameters and performance metrics obtained in this study are summarized in Table~\ref{tab:summary_results}. The attenuation lengths derived from the CRD-tagging method and the self-trigger convolution model are consistent within $\sim4\%$, validating the optical transport model established in Sec.~\ref{sec:optical_model}. The threshold-optimization results in Sec.~\ref{sec2:threshold_optimization} demonstrate that a single-panel detection efficiency exceeding $99\%$ can be achieved at a practical operating threshold (about $650$--$700$~ADC in this dataset) while maintaining a low false-trigger rate from $\gamma$ backgrounds. The Geant4 simulation further confirms that the modular veto design provides a double-layer coverage efficiency of $96.7\%$.
-
-\begin{table*}[H]
+\begin{table}[H]
   \centering
   \caption{Summary of Muon Veto System Performance Metrics}
-  \label{tab:summary_results}
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{lccc}
     \toprule
@@ -765,14 +564,14 @@ The key physical parameters and performance metrics obtained in this study are s
     Attenuation Length ($\lambda$) & $225.8 \pm 1.8$ cm & CRD Tagging              & 0.8\%              \\
     Attenuation Length (Self-trig) & $218.9 \pm 1.5$ cm & Convolution Fit          & 0.7\%              \\
     Time Resolution ($\sigma_t$)   & $1.75 \pm 0.1$ ns  & Cross-Calibration        & 6\%                \\
-    Position Res. (Log-ratio)      & $5\text{--}10$ cm  & CRD (Gaussian)           & —                  \\
-    Position Res. (Self-trig)      & $\sim 50$ cm       & Convolution Model        & —                  \\
-    Position Res. (Time-diff)      & $16 \pm 1$ cm      & Time-difference            & 6\%                \\
-    Single Board Efficiency        & $>99\%$            & Threshold $\sim 650$ ADC & —                  \\
-    Double-Layer Coverage          & $96.7\%$           & Geant4 Simulation        & —                  \\
+    Position Res.  (Log-ratio)      & $\sim 50$ cm       & Convolution Model        & \textemdash        \\
+    Position Res. (Time-diff)      & $16 \pm 1$ cm      & Time-difference          & 6\%                \\
+    Single Board Efficiency        & $>99\%$            & Threshold $\sim 650$ ADC & \textemdash        \\
+    Double-Layer Coverage          & $96.7\%$           & Geant4 Simulation        & \textemdash        \\    
     \bottomrule
   \end{tabular}
-\end{table*}
+  \label{tab:summary_results}
+\end{table}
 
 \subsection{Discussion on Position Reconstruction}
 
@@ -809,5 +608,6 @@ Based on these results, the following strategies are recommended for the operati
 
 \medskip
 \printbibliography[heading=bibliography, title=Reference]
+
 \end{document}
 

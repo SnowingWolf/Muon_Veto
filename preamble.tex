@@ -1,0 +1,76 @@
+% Preamble for NST Style LaTeX documents
+
+% \usepackage{mathrsfs} % Replaced by mathalpha to fix font scaling
+% Hyperlinks configuration
+\usepackage[colorlinks=true,pdfstartview=FitH,linkcolor=blue,anchorcolor=violet,citecolor=magenta,hypertexnames=false]{hyperref}
+\usepackage[left=25mm,right=25mm,top=25mm, bottom=15mm]{geometry}
+\usepackage[giveninits=true, maxnames=2,minnames=2,sorting=none,maxbibnames=2, backref=true,backend=biber]{biblatex}
+\addbibresource{references.bib}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\let\openbox\relax
+\usepackage{amsthm}
+\usepackage{newtxtext,newtxmath} % Use Times New Roman (NST style)
+\usepackage[scr=rsfs]{mathalpha} % Fixes "size <5.5> not available" error
+% cd environment
+\usepackage{amscd}
+
+% Set numbering for equations, figures, and tables
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\usepackage{perpage} 
+\MakePerPage{footnote}
+% Line numbering
+\usepackage[left]{lineno}
+\linenumbers
+
+% Document spacing
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{ifthen}
+% Safe image include: if file exists include it, otherwise draw a placeholder box
+\newcommand{\maybeinclude}[2][]{%
+  \IfFileExists{#2}{\includegraphics[#1]{\detokenize{#2}}}{%
+    \fbox{\begin{minipage}[c][3cm][c]{0.45\textwidth}\centering\texttt{Missing image:}\\\detokenize{#2}\end{minipage}}%
+  }%
+}
+\usepackage{ulem}
+% Emphasis style
+\renewcommand{\emph}[1]{\uline{\textbf{#1}}}
+\usepackage[version=4]{mhchem}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,external}
+% Enable TikZ externalization for faster compilation (requires --shell-escape)
+% \tikzexternalize[prefix=figure/] % Commented out to prevent Overleaf timeout
+% List formatting
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=1cm, parsep=6pt}
+% Layout and styling
+\usepackage{soul}
+\usepackage{float}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+% Multi-column and multi-row support
+\usepackage{multicol}
+\usepackage{multirow}
+% Graphics and bookmarks
+\usepackage{bookmark}
+% Tables
+\usepackage{booktabs} 
+\usepackage[table]{xcolor} 
+
+
+% NST Style Cross-referencing Macros
+\newcommand{\Fig}[1]{Fig.~\ref{#1}}
+\newcommand{\Figs}[2]{Figs.~\ref{#1}--\ref{#2}}
+\newcommand{\Tab}[1]{Table~\ref{#1}}
+\newcommand{\Eq}[1]{Eq.~(\ref{#1})}
+\newcommand{\Eqs}[2]{Eqs.~(\ref{#1})--(\ref{#2})}
+\newcommand{\Sec}[1]{Sec.~\ref{#1}}
+\renewcommand{\Ref}[1]{Ref.~\cite{#1}}
+\newcommand{\Refs}[1]{Refs.~\cite{#1}}
+% End of preamble
